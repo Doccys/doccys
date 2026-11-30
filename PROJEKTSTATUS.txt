@@ -2,41 +2,42 @@ DOCCYS — PROJEKTSTATUS TIL CLAUDE CODE
 Sidst opdateret: 2026-11-23
 ==========================================================
 
-HAR VI SLAP 23/11 — KORT RESUME (denne blok opdateres ved afslutning)
-Lancerings-checklisten 100 % (Stripe LIVE, SMTP, indeksering, robots).
-Seneste kapitler (alle bevist + committet): adgangskode-sikkerhed
-(8 tegn + fire kategorier + HIBP-laekket-tekst), Turnstile-CAPTCHA
-(noegler i Vercel-env og LIVE — brugerens PWA-test), AI-deklaration
-(+AI chip, E2E med klon-test-film, slettet), DMARC trin 1 live
-(p=none, verificeret via 1.1.1.1/9.9.9.9).
-DEN NÆSTE UGE (brugerens plan):
-1) DMARC-opgradering ca. 1/12: p=none → p=quarantine i _dmarc
-   TXT-record (brugerens Namecheap-edit, 30 sekunder).
-2) SPAM-HULLERNE KLAAR TIL GO: (b) disposabel-domæne-filter +
-   (d) waitlist-rute med rate-limit (sidste to huller — Turnstile
-   dækkene botstegne, disse dækkert temp-mail + liste-spam).
-3) SEER-FANGST FOER 1/12 (brugerens prioriterede valg diskuteret
-   22/11): teaser-rille (kommer-snart, kræver migration + RLS-flag-
-   gren i offentligt_katalog-policyn — se RLS-korrektionen
-   22/11) + delings-venten (placering i kø + deles-link); gratis
-   start-minutter BEVIDST droppet (brugerens begrundelse: ukont-
-   roleret per-bruger-omkostning — pengene bruges kontrolleret
-   på fysisk tilstedeværelse + reklame).
-4) PITCH-MAILS: DR Sales / ZDF Studios / UACH (EN + es-MX;
-   reklamefilm-creators-en + doccys eng.pdf som bilag).
-5) 1/12-FORBEREDELSER (Mexico): laptop primaer, .env.local +
-   .claude flyttet før afrejse, Supabase opvågen-check før demoer,
-   iPhone-.MOV-testen, MX-checkout/adaptive pricing-observation.
-   NB: 1/12 er SAMME dag som lancerings-datoen. BRUGEREN REJSER
-   1/12 — lanceringen/DMARC-opgraderingen sker fra Mexico efter
-   landing (checklisten er teknisk færdig; intet skal ske på
-   selve datoen). FASE-SKIFTE (brugerens beslutning 23/11):
-   "herfra bliver brugeroplevelsen build as we go — ud fra
-   brugere og creators egne ønsker" — produktudviklingen er nu
-   SIGNAAL-drevet (brok/hensøgninger + adfærd i view_sessions/
-   creator_tal/credit_purchases); de resterende radare punkter
-   ovenfor er de sidste pre-fangst byggerier.
-Git: master, alt pushed (7ef5864), arbejdsmappes ren.
+HAR VI SLAP 30/11 — KORT RESUME (denne blok opdateres ved afslutning)
+LAUNCHING-CHECKLISTEN 100 % (Stripe LIVE, SMTP, indeksering på ALLE
+13 sprog bekræftet 23/11, robots, DMARC p=none live). Sider: 142
+indekseret / 47 i Googles bølge-fase — NORMAL, brand-synlighed
+ventes midt-dec; handling kun hvis tallet stagneret efter ~18/12.
+SENESTE KAPITLER (alle bevist + pushet, seneste commit 340b6b2):
+- ADGANGSKODE: min 8 + fire kategorier (æøå= bogstaver) + HIBP-tekst
+- TURNSTILE LIVE (nøgler i Vercel-env; Supabase-dashboard-toggle er
+  STADIG af — ville ellers spænde signInWithPassword-logins)
+- AI-DEKLARATION: checkbox, bevis i begge stater, +AI-chip (katalog
+  + filmografi), champagne-farvregel, redaktions-flip ved brok
+- X-PAKKEN TIL MEXICO (reklame/outreach/): 150 X-poster
+  (x-opslag-150.txt — 10 kategorier, EN+ES, alle <280 tegn) · 3
+  mail-skabeloner · UTSENDELSES-REGLER (20-30 mails/dag, ingen
+  vedhæftelser, personaliseret 1. linje) · filmer + economics-side
+  HOSTED på doccys.com/reklame/ · link-cards (og/creator-economics)
+  bekræftet i X-udkast — brug ?v=1-varianter hvis cache sløver
+MEXICO-PLANEN (brugerens rækkefølge):
+1) LANDET + WIFI: Supabase opvågen-check (forsiden 200 + indhold);
+   DMARC-opgradering i Namecheap: p=none → p=quarantine (30 sek)
+2) 100+ MAILS fra contact@ (skabelonerne; media schools + private
+   creators) + 3-5 X-poster/dag fra pakken + 2 som REPLY-mode
+
+3) PWA/laptop NB: .env.local + .claude-mappen er brugerens MANUELLE
+   USB-fløtning (ALDRIG sky/git — se FLYTNING-sektionen) — gøres
+   FØR maskine-skift som sædvanligt. Nøglerne står også i telefon-
+   tilgængelige Vercel/Supabase/Stripe-dashboards.
+4) PENDING (brugerens "go" mangler): "send verifikationsmail igen"
+   knap (POST /api/auth/resend + showConfirmNotice-UI, i18n ×13) —
+   tilbudt 26/11 efter "user not found" ved sletning af ubekræftet
+   (SQL-vandret er fæktriket: select + delete from auth.users by ID).
+FASE-PRINCIPPET (gemt i memory): produktudviklingen er NU signal-
+drevet (build as we go: seer-/skaber-ØNSKER styrer); NUL always-on
+AI (marginal ~5 kr/film i skaber-pipelinen, ren CPU heuristikker);
+pris-konkurrencedygtighed før smart AI-styring.
+Git: master, ALT pushet, arbejdsmappen REN — laptoppen kan lukkes.
 
 INDEKSERING BEKRÆFTET 23/11 (brugerens egne site:-søgning):
 site:doccys.com viser siderne på ALLE 13 sprog — Google har crawl+-
