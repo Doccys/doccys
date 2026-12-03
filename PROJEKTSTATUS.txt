@@ -38,8 +38,8 @@ drevet (build as we go: seer-/skaber-ØNSKER styrer); NUL always-on
 AI (marginal ~5 kr/film i skaber-pipelinen, ren CPU heuristikker);
 pris-konkurrencedygtighed før smart AI-styring.
 
-SEER-INDBAKKEN "NYT FRA DEM DU FØLGER" (3/12) — BYGGET, MIGRATION
-KØRES AF BRUGEREN, E2E AFVENTER
+SEER-INDBAKKEN "NYT FRA DEM DU FØLGER" (3/12) — BYGGET, MIGRATIONER
+KØRT (1. + 2.), UDEFRÅ VERIFICERET, E2E AFVENTER (reelt indhold)
 Udgangspunkt: YouTube-observat "microblog" (svar på opslag) førte til
 brugerens stilling: INGEN svar-tråde/engagement-støjen (opslagstavle
 = skaberens stemme, indbakke = følgerens varsel, kommentar = efter
@@ -79,6 +79,21 @@ dissolveret: skaberens annoncerings-knap i stedet for auto-notice).
   x7 (shareFollowersCount = ICU plural én/other) → 648 nøgler ×13
   fuld paritet, oversat via gpt-4o, 0 tankestreger (verificeret),
   tsc grøn, i18n-verify kun de 3 KENDTE seed-flip-fejl.
+- UDVIDELSE SAMME DAG (brugerens observasjon: "der står kun at film
+  deles" → Wunsch: tick boks ved creator boards "news and announce-
+  ment"): MIGRATION 20261204_seer_nyt_opslag.sql (KØRT AF BRUGEREN):
+  seer_nyt.post_id FK creator_posts cascade + film_slug nullable +
+  chk_seer_nyt_ekst (exakt ÉN af film/post) · de to unique-index
+  partial (uq_seer_nyt_film / uq_seer_nyt_post) = en besked pr.
+  følger pr. film OG pr. opslag · update-vagten udvidet (post_id
+  låst) · NY RPC del_opslag_til_foelgere(p_post_id): ejer-tjek i SQL
+  (kun eget opslag), grant kun authenticated. STUDIET: BulletinBoard
+  fik tick boksen "Del til dine følgere" (afmærket igen efter hvert
+  delte opslag = deling ER en pr. opslag-beslutning); pre-migration:
+  opslaget gemmes alligevel + pæn note. Indbakke-listen: opslag =
+  besked-linjen (champagne-chip "Besked fra skaberen" + først-linje-
+  snippet) og klik → skaberprofilen; film = som før. 652 nøgler ×13
+  fuld paritet, 0 tankestreger verificeret, tsc grøn.
 - PENDING FOR BRUGEREN: E2E kræver en PUBLISERET film + en følger
   (kataloget er tomt pt., ventes på reelt indhold): folg en skaber →
   del film → indbakke-badge + rækker + klik-læst + badge falder ·
