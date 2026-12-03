@@ -820,9 +820,9 @@
   "indbakke": {
     "eyebrow": "Uutta seuraamiltasi",
     "title": "Saapuneet",
-    "subtitle": "Elokuvat, jotka seuraamasi tekijät ovat valinneet jakaa kanssasi. Ei viestejä muilta.",
+    "subtitle": "Elokuvat ja viestit, jotka seuraamasi tekijät ovat valinneet jakaa kanssasi. Ei mitään muilta.",
     "emptyTitle": "Saapuneet-kansiosi on tyhjä",
-    "emptyHint": "Seuraa tekijöitä, joista pidät. Kun he jakavat elokuvan, se ilmestyy tänne.",
+    "emptyHint": "Seuraa tekijöitä, joista pidät. Jos he jakavat elokuvan tai kirjoittavat viestin seinälle, se ilmestyy tänne.",
     "guestHint": "Kirjaudu sisään nähdäksesi uutta seuraamiltasi tekijöiltä.",
     "emptyCta": "Katso tekijät",
     "typeOpslag": "Viesti luojalta",

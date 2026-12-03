@@ -820,9 +820,9 @@
   "indbakke": {
     "eyebrow": "Novità da chi segui",
     "title": "Posta in arrivo",
-    "subtitle": "Film che i creatori che segui hanno scelto di condividere con te. Nessun messaggio da altri.",
+    "subtitle": "Film e messaggi che i creatori che segui hanno scelto di condividere con te. Niente da nessun altro.",
     "emptyTitle": "La tua posta in arrivo è vuota",
-    "emptyHint": "Segui i creatori che ti piacciono. Se condividono un film, lo troverai qui.",
+    "emptyHint": "Segui i creatori che ti piacciono. Se condividono un film o scrivono un messaggio sulla bacheca, apparirà qui.",
     "guestHint": "Accedi per vedere le novità dai creatori che segui.",
     "emptyCta": "Scopri i creatori",
     "typeOpslag": "Messaggio dal creatore",

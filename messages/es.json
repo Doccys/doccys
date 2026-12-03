@@ -820,9 +820,9 @@
   "indbakke": {
     "eyebrow": "Novedades de quienes sigues",
     "title": "Bandeja de entrada",
-    "subtitle": "Películas que los creadores que sigues han elegido compartir contigo. Ningún mensaje de nadie más.",
+    "subtitle": "Películas y mensajes que los creadores que sigues han elegido compartir contigo. Nada de nadie más.",
     "emptyTitle": "Tu bandeja de entrada está vacía",
-    "emptyHint": "Sigue a los creadores que te gustan. Si comparten una película, aparecerá aquí.",
+    "emptyHint": "Sigue a los creadores que te gustan. Si comparten una película o escriben un mensaje en el tablón, aparecerá aquí.",
     "guestHint": "Inicia sesión para ver novedades de los creadores que sigues.",
     "emptyCta": "Ver creadores",
     "typeOpslag": "Mensaje del creador",

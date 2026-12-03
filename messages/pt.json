@@ -820,9 +820,9 @@
   "indbakke": {
     "eyebrow": "Novidades de quem você segue",
     "title": "Caixa de entrada",
-    "subtitle": "Filmes que os criadores que você segue escolheram compartilhar com você. Nenhuma mensagem de mais ninguém.",
+    "subtitle": "Filmes e mensagens que os criadores que você segue escolheram compartilhar com você. Nada de outras pessoas.",
     "emptyTitle": "Sua caixa de entrada está vazia",
-    "emptyHint": "Siga os criadores que você gosta. Se eles compartilharem um filme, ele aparecerá aqui.",
+    "emptyHint": "Siga os criadores que você gosta. Se eles compartilharem um filme ou escreverem uma mensagem no mural, aparecerá aqui.",
     "guestHint": "Faça login para ver novidades dos criadores que você segue.",
     "emptyCta": "Ver criadores",
     "typeOpslag": "Mensagem do criador",

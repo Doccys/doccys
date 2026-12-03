@@ -820,9 +820,9 @@
   "indbakke": {
     "eyebrow": "Nytt från dem du följer",
     "title": "Inkorgen",
-    "subtitle": "Filmer som de skapare du följer har valt att dela med dig. Inga meddelanden från någon annan.",
+    "subtitle": "Filmer och meddelanden som de skapare du följer har valt att dela med dig. Inget från någon annan.",
     "emptyTitle": "Din inkorg är tom",
-    "emptyHint": "Följ de skapare du gillar. När de delar en film, hamnar den här.",
+    "emptyHint": "Följ de skapare du gillar. Om de delar en film eller skriver ett meddelande på tavlan, hamnar det här.",
     "guestHint": "Logga in för att se nytt från de skapare du följer.",
     "emptyCta": "Se skaparna",
     "typeOpslag": "Meddelande från skaparen",

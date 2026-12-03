@@ -820,9 +820,9 @@
   "indbakke": {
     "eyebrow": "Neuigkeiten von denen, denen Sie folgen",
     "title": "Posteingang",
-    "subtitle": "Filme, die die Schöpfer, denen Sie folgen, mit Ihnen teilen möchten. Keine Nachrichten von anderen.",
+    "subtitle": "Filme und Nachrichten, die die Ersteller, denen du folgst, mit dir teilen möchten. Nichts von anderen.",
     "emptyTitle": "Ihr Posteingang ist leer",
-    "emptyHint": "Folgen Sie den Schöpfern, die Sie mögen. Wenn sie einen Film teilen, landet er hier.",
+    "emptyHint": "Folge den Erstellern, die du magst. Wenn sie einen Film teilen oder eine Nachricht auf der Pinnwand schreiben, erscheint es hier.",
     "guestHint": "Melden Sie sich an, um Neuigkeiten von den Schöpfern zu sehen, denen Sie folgen.",
     "emptyCta": "Schöpfer ansehen",
     "typeOpslag": "Nachricht vom Ersteller",

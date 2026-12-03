@@ -820,9 +820,9 @@
   "indbakke": {
     "eyebrow": "News from those you follow",
     "title": "Inbox",
-    "subtitle": "Films shared with you by the creators you follow. No messages from anyone else.",
+    "subtitle": "Movies and messages that the creators you follow have chosen to share with you. Nothing from anyone else.",
     "emptyTitle": "Your inbox is empty",
-    "emptyHint": "Follow the creators you like. When they share a film, it will appear here.",
+    "emptyHint": "Follow the creators you like. If they share a movie or write a message on the board, it will appear here.",
     "guestHint": "Log in to see updates from the creators you follow.",
     "emptyCta": "View creators",
     "typeOpslag": "Message from the creator",

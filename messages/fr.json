@@ -820,9 +820,9 @@
   "indbakke": {
     "eyebrow": "Nouveautés de ceux que vous suivez",
     "title": "Boîte de réception",
-    "subtitle": "Films que les créateurs que vous suivez ont choisi de partager avec vous. Aucun message d'autres personnes.",
+    "subtitle": "Films et messages que les créateurs que vous suivez ont choisi de partager avec vous. Rien de la part d'autres personnes.",
     "emptyTitle": "Votre boîte de réception est vide",
-    "emptyHint": "Suivez les créateurs que vous aimez. S'ils partagent un film, il apparaîtra ici.",
+    "emptyHint": "Suivez les créateurs que vous aimez. S'ils partagent un film ou écrivent un message sur le tableau, il apparaîtra ici.",
     "guestHint": "Connectez-vous pour voir les nouveautés des créateurs que vous suivez.",
     "emptyCta": "Voir les créateurs",
     "typeOpslag": "Message du créateur",

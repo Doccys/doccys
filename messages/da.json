@@ -820,9 +820,9 @@
   "indbakke": {
     "eyebrow": "Nyt fra dem du følger",
     "title": "Indbakken",
-    "subtitle": "Film, som de skabere du følger har valgt at dele med dig. Ingen beskeder fra nogen andre.",
+    "subtitle": "Film og beskeder, som de skabere du følger har valgt at dele med dig. Intet fra nogen andre.",
     "emptyTitle": "Din indbakke er tom",
-    "emptyHint": "Følg de skabere du kan lide. Deler de en film, lander den her.",
+    "emptyHint": "Følg de skabere du kan lide. Deler de en film eller skriver de en besked på tavlen, lander det her.",
     "guestHint": "Log ind for at se nyt fra de skabere, du følger.",
     "emptyCta": "Se skaberne",
     "typeOpslag": "Besked fra skaberen",
