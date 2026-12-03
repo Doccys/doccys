@@ -94,12 +94,25 @@ dissolveret: skaberens annoncerings-knap i stedet for auto-notice).
   besked-linjen (champagne-chip "Besked fra skaberen" + først-linje-
   snippet) og klik → skaberprofilen; film = som før. 652 nøgler ×13
   fuld paritet, 0 tankestreger verificeret, tsc grøn.
-- PENDING FOR BRUGEREN: E2E kræver en PUBLISERET film + en følger
-  (kataloget er tomt pt., ventes på reelt indhold): folg en skaber →
-  del film → indbakke-badge + rækker + klik-læst + badge falder ·
-  kladde-test: knappen findes ikke · duplikat: delt 0, ingen nye
-  rækker. NB: produktionen er GRACEFUL (menupunkt + knap live,
-  beskederne først når RPC'en kaldes).
+- 42P10-FÆLDEN + FIX 20261204b_seer_nyt_opslag.sql (KØRT AF BRUGEREN
+  3/12, "virker" = E2E-GRØN på opslag-ruten): migration 2 lavede de
+  to unique-indeks PARTIAL, og Postgres kan IKKE udlede et partial-
+  index i `on conflict (kolonner)` uden reglen der: begge del-RPC'er
+  gav 42P10 ved insert ("no unique or exclusion constraint matching
+  the ON CONFLICT specification") → BulletinBoard's fejlen (opslaget
+  gemt, fanout aldrig nået). Fix: begge create or replace med
+  eksplisit index-prædikat, fx `on conflict (user_id, post_id) where
+  post_id is not null do nothing`. LAERING gemt i memory
+  (postgres-on-conflict-partial-index). NB: film-delingen (del_til_
+  foelgere) fik SAMME fix — den var også brudt efter migration 2,
+  men er ikke E2E-testet endnu (ingen publiceret film); første
+  "Del til dine følgere"-klik på en film er dens E2E.
+- PENDING FOR BRUGEREN: film-delings-E2E (kræver en PUBLISERET film +
+  en følger; kataloget er tomt pt.): del film → indbakke-badge +
+  række + klik-læst + badge falder · duplikat: delt 0, ingen nye
+  rækker. Opslag-ruten ER E2E-GRØN (brugerens "virker" 3/12). NB:
+  produktionen er GRACEFUL (menupunkt + knap live, besked først når
+  RPC'en kaldes).
 Git: master, ALT pushet, arbejdsmappen REN — laptoppen kan lukkes.
 
 INDEKSERING BEKRÆFTET 23/11 (brugerens egne site:-søgning):
