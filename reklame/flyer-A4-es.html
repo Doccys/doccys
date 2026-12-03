@@ -1,0 +1,299 @@
+<title>Doccys, Flyer 4-up Se buscan creadores (es-MX)</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<style>
+  /* Doccys flyer 4-up, es-MX: fire A6-flyere pr. A4-ark med klip-linjer
+     (skriv ud, klip to gange). Samme indhold som flyer-es.html.
+     1 SIDES-GARANTI: hoyde 296,5 mm + overflow hidden. */
+  :root {
+    --noir: #0b0b0f;
+    --onyx: #13131b;
+    --bone: #f3efe6;
+    --champagne: #d8b878;
+    --ash: #9a958a;
+    --smoke: #26262e;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { background: var(--noir); overflow: hidden; }
+  body {
+    background: var(--noir);
+    color: var(--bone);
+    font-family: Inter, "Segoe UI", system-ui, sans-serif;
+    width: 210mm;
+    height: 296.5mm;
+    margin: 0 auto;
+    overflow: hidden;
+  }
+  .hoje {
+    display: grid;
+    grid-template-columns: 105mm 105mm;
+    grid-template-rows: 148mm 148mm;
+  }
+  .celle {
+    width: 105mm;
+    height: 148mm;
+    overflow: hidden;
+    position: relative;
+    border-right: 0.4mm dashed rgba(216, 184, 120, 0.7);
+    border-bottom: 0.4mm dashed rgba(216, 184, 120, 0.7);
+  }
+  .celle.nr3 { border-right: none; }
+  .celle.nr4 { border-bottom: none; }
+
+  .kant {
+    position: absolute;
+    inset: 5mm;
+    border: 0.5mm solid rgba(216, 184, 120, 0.55);
+    border-radius: 4mm;
+    padding: 5mm 6mm;
+    display: flex;
+    flex-direction: column;
+  }
+  .mrk { display: flex; align-items: center; gap: 2.5mm; }
+  .mrk svg { width: 8mm; height: 8mm; flex: 0 0 auto; }
+  .mrk strong {
+    color: var(--champagne);
+    font-size: 5.2mm; letter-spacing: 0.3em; font-weight: 600;
+    font-family: Georgia, serif;
+  }
+  .sok {
+    margin-top: 4mm;
+    font-size: 4.3mm;
+    letter-spacing: 0.42em;
+    color: var(--champagne);
+    font-weight: 600;
+  }
+  h1 {
+    font-family: "Playfair Display", Georgia, serif;
+    font-weight: 700;
+    font-size: 12.6mm;
+    line-height: 1.02;
+    margin-top: 1mm;
+  }
+  .undertitel {
+    font-family: "Playfair Display", Georgia, serif;
+    font-style: italic;
+    font-weight: 700;
+    font-size: 6.6mm;
+    color: var(--champagne);
+    margin-top: 0.5mm;
+  }
+  .lede {
+    margin-top: 3mm;
+    font-size: 4.1mm;
+    line-height: 1.35;
+    color: var(--bone);
+  }
+  .lede b { color: var(--champagne); }
+  .punkt {
+    margin-top: 3.5mm;
+    display: grid;
+    gap: 2.2mm;
+  }
+  .punkt div { display: flex; align-items: baseline; gap: 2.4mm; }
+  .punkt svg { width: 3.2mm; height: 3.2mm; flex: 0 0 auto; transform: translateY(0.7mm); }
+  .punkt p { font-size: 3.7mm; line-height: 1.3; color: var(--ash); }
+  .punkt p b { color: var(--bone); font-weight: 600; }
+  .punkt p .guld { color: var(--champagne); font-weight: 600; }
+  .scan {
+    margin-top: auto;
+    display: flex; align-items: center; gap: 4.5mm;
+    background: #ffffff;
+    border-radius: 3mm;
+    padding: 4mm 5mm;
+  }
+  .qr { flex: 0 0 auto; }
+  .qr img, .qr canvas { width: 23mm !important; height: 23mm !important; display: block; }
+  .scan-tekst { text-align: left; color: #0b0b0f; }
+  .scan-tekst b { font-size: 4.4mm; display: block; line-height: 1.25; }
+  .scan-tekst small { font-size: 3.2mm; color: #44444c; display: block; margin-top: 1.4mm; line-height: 1.3; }
+  .fod {
+    margin-top: 2.5mm;
+    text-align: center;
+    font-size: 2.6mm;
+    letter-spacing: 0.08em;
+    color: var(--ash);
+  }
+  .fod b { color: var(--champagne); letter-spacing: 0.24em; font-weight: 600; }
+
+  @media print {
+    @page { size: 210mm 297mm; margin: 0; }
+    body { -webkit-print-color-adjust: exact; print-color-adjust: exact; }
+  }
+</style>
+
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;1,700&family=Inter:wght@400;600;700&display=swap">
+
+<div class="hoje">
+  <!-- flyeren gengives 4 gange, identisk; QR'erne tegnes af scriptet nederst -->
+  <div class="celle nr1">
+    <div class="kant">
+      <div class="mrk">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="13" fill="none" stroke="#d8b878" stroke-width="2.6"/>
+          <path d="M13 10.5 L22.5 16 L13 21.5 Z" fill="#d8b878"/>
+        </svg>
+        <strong>DOCCYS</strong>
+      </div>
+      <p class="sok">SE BUSCAN</p>
+      <h1>CREADORES</h1>
+      <p class="undertitel">de documentales</p>
+      <p class="lede">
+        Sube tu documental desde tu celular. <b>Te pagamos por los minutos vistos.</b>
+      </p>
+      <div class="punkt">
+        <div>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5 L8 15.5 L17 5.5" fill="none" stroke="#d8b878" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <p><b>Subtítulos en 13 idiomas, gratis.</b> Los pagamos nosotros.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5 L8 15.5 L17 5.5" fill="none" stroke="#d8b878" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <p><span class="guld">$0.30 USD por cada 100 minutos vistos</span>, pago desde $25.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5 L8 15.5 L17 5.5" fill="none" stroke="#d8b878" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <p><b>Sin anuncios, sin suscripción.</b> Retira tu película cuando quieras.</p>
+        </div>
+      </div>
+      <div class="scan">
+        <div class="qr" id="qr1"></div>
+        <div class="scan-tekst">
+          <b>Escanea y sube tu documental</b>
+          <small>doccys.com · todo en español</small>
+        </div>
+      </div>
+      <p class="fod"><b>SE BUSCAN CREADORES</b> · PAGA POR MINUTO</p>
+    </div>
+  </div>
+  <div class="celle nr2">
+    <div class="kant">
+      <div class="mrk">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="13" fill="none" stroke="#d8b878" stroke-width="2.6"/>
+          <path d="M13 10.5 L22.5 16 L13 21.5 Z" fill="#d8b878"/>
+        </svg>
+        <strong>DOCCYS</strong>
+      </div>
+      <p class="sok">SE BUSCAN</p>
+      <h1>CREADORES</h1>
+      <p class="undertitel">de documentales</p>
+      <p class="lede">
+        Sube tu documental desde tu celular. <b>Te pagamos por los minutos vistos.</b>
+      </p>
+      <div class="punkt">
+        <div>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5 L8 15.5 L17 5.5" fill="none" stroke="#d8b878" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <p><b>Subtítulos en 13 idiomas, gratis.</b> Los pagamos nosotros.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5 L8 15.5 L17 5.5" fill="none" stroke="#d8b878" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <p><span class="guld">$0.30 USD por cada 100 minutos vistos</span>, pago desde $25.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5 L8 15.5 L17 5.5" fill="none" stroke="#d8b878" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <p><b>Sin anuncios, sin suscripción.</b> Retira tu película cuando quieras.</p>
+        </div>
+      </div>
+      <div class="scan">
+        <div class="qr" id="qr2"></div>
+        <div class="scan-tekst">
+          <b>Escanea y sube tu documental</b>
+          <small>doccys.com · todo en español</small>
+        </div>
+      </div>
+      <p class="fod"><b>SE BUSCAN CREADORES</b> · PAGA POR MINUTO</p>
+    </div>
+  </div>
+  <div class="celle nr3">
+    <div class="kant">
+      <div class="mrk">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="13" fill="none" stroke="#d8b878" stroke-width="2.6"/>
+          <path d="M13 10.5 L22.5 16 L13 21.5 Z" fill="#d8b878"/>
+        </svg>
+        <strong>DOCCYS</strong>
+      </div>
+      <p class="sok">SE BUSCAN</p>
+      <h1>CREADORES</h1>
+      <p class="undertitel">de documentales</p>
+      <p class="lede">
+        Sube tu documental desde tu celular. <b>Te pagamos por los minutos vistos.</b>
+      </p>
+      <div class="punkt">
+        <div>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5 L8 15.5 L17 5.5" fill="none" stroke="#d8b878" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <p><b>Subtítulos en 13 idiomas, gratis.</b> Los pagamos nosotros.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5 L8 15.5 L17 5.5" fill="none" stroke="#d8b878" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <p><span class="guld">$0.30 USD por cada 100 minutos vistos</span>, pago desde $25.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5 L8 15.5 L17 5.5" fill="none" stroke="#d8b878" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <p><b>Sin anuncios, sin suscripción.</b> Retira tu película cuando quieras.</p>
+        </div>
+      </div>
+      <div class="scan">
+        <div class="qr" id="qr3"></div>
+        <div class="scan-tekst">
+          <b>Escanea y sube tu documental</b>
+          <small>doccys.com · todo en español</small>
+        </div>
+      </div>
+      <p class="fod"><b>SE BUSCAN CREADORES</b> · PAGA POR MINUTO</p>
+    </div>
+  </div>
+  <div class="celle nr4">
+    <div class="kant">
+      <div class="mrk">
+        <svg viewBox="0 0 32 32" aria-hidden="true">
+          <circle cx="16" cy="16" r="13" fill="none" stroke="#d8b878" stroke-width="2.6"/>
+          <path d="M13 10.5 L22.5 16 L13 21.5 Z" fill="#d8b878"/>
+        </svg>
+        <strong>DOCCYS</strong>
+      </div>
+      <p class="sok">SE BUSCAN</p>
+      <h1>CREADORES</h1>
+      <p class="undertitel">de documentales</p>
+      <p class="lede">
+        Sube tu documental desde tu celular. <b>Te pagamos por los minutos vistos.</b>
+      </p>
+      <div class="punkt">
+        <div>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5 L8 15.5 L17 5.5" fill="none" stroke="#d8b878" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <p><b>Subtítulos en 13 idiomas, gratis.</b> Los pagamos nosotros.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5 L8 15.5 L17 5.5" fill="none" stroke="#d8b878" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <p><span class="guld">$0.30 USD por cada 100 minutos vistos</span>, pago desde $25.</p>
+        </div>
+        <div>
+          <svg viewBox="0 0 20 20" aria-hidden="true"><path d="M3 10.5 L8 15.5 L17 5.5" fill="none" stroke="#d8b878" stroke-width="2.4" stroke-linecap="round"/></svg>
+          <p><b>Sin anuncios, sin suscripción.</b> Retira tu película cuando quieras.</p>
+        </div>
+      </div>
+      <div class="scan">
+        <div class="qr" id="qr4"></div>
+        <div class="scan-tekst">
+          <b>Escanea y sube tu documental</b>
+          <small>doccys.com · todo en español</small>
+        </div>
+      </div>
+      <p class="fod"><b>SE BUSCAN CREADORES</b> · PAGA POR MINUTO</p>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<script>
+  var tekst = "https://www.doccys.com/es/creator/apply?utm_source=flyer&utm_medium=print&utm_campaign=uach-chihuahua";
+  ["qr1","qr2","qr3","qr4"].forEach(function (id) {
+    new QRCode(document.getElementById(id), {
+      text: tekst,
+      width: 130,
+      height: 130,
+      colorDark: "#0b0b0f",
+      colorLight: "#ffffff",
+      correctLevel: QRCode.CorrectLevel.M
+    });
+  });
+</script>
