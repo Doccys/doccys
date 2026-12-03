@@ -5,9 +5,10 @@
       "creators": "Creadores",
       "creator": "Estudio",
       "profile": "Mi perfil",
+      "shareProfile": "Comparte mi perfil",
       "payout": "Pagos",
       "klub": "Sala del Club",
-      "shareProfile": "Comparte mi perfil"
+      "inbox": "Bandeja de entrada"
     },
     "language": "Cambiar idioma"
   },
@@ -557,7 +558,14 @@
     "reviewNote": "La edición revisa todas las cargas antes de que una película pueda hacerse pública. El tiempo de respuesta típico es de unos días. El tiempo de espera es el filtro de la curaduría: mantiene fuera el spam y la publicidad, de modo que el catálogo solo contenga documentales. El borrador se puede eliminar aquí hasta su publicación.",
     "keepScreenOn": "Mantén la pantalla despierta mientras se realiza el trabajo. Si el teléfono entra en modo de suspensión (por ejemplo, por batería baja), se interrumpirá. La página misma solicita mantener la pantalla despierta cuando el teléfono lo permite.",
     "batteryLow": "El teléfono tiene aproximadamente un {percent} % de batería y no se está cargando. Conecta un cargador antes de subir y generar. Una película requiere subtítulos (13 idiomas) y un tráiler antes de poder publicarse, y las canalizaciones consumen minutos de batería a la vez.",
-    "aiLabel": "El contenido de la película contiene material generado por IA (por ejemplo, imágenes, voces o música)."
+    "aiLabel": "El contenido de la película contiene material generado por IA (por ejemplo, imágenes, voces o música).",
+    "shareFollowers": "Compartir con tus seguidores",
+    "shareFollowersSending": "Compartiendo...",
+    "shareFollowersAlready": "Ya compartido",
+    "shareFollowersFailed": "No se pudo compartir en este momento. Inténtalo de nuevo más tarde.",
+    "shareFollowersZero": "Aún no tienes seguidores. Comparte más tarde, cuando más personas te sigan.",
+    "shareFollowersHint": "Tus seguidores recibirán la película en su bandeja de entrada cuando presiones.",
+    "shareFollowersCount": "{count, plural, =0 {Ninguno de tus seguidores recibió el mensaje} one {# seguidor recibió la película en su bandeja de entrada} other {# seguidores recibieron la película en su bandeja de entrada}}"
   },
   "profile": {
     "loginTitle": "Inicia sesión para ver tu perfil",
@@ -805,5 +813,14 @@
   },
   "aiBadge": {
     "title": "Contiene material generado por IA"
+  },
+  "indbakke": {
+    "eyebrow": "Novedades de quienes sigues",
+    "title": "Bandeja de entrada",
+    "subtitle": "Películas que los creadores que sigues han elegido compartir contigo. Ningún mensaje de nadie más.",
+    "emptyTitle": "Tu bandeja de entrada está vacía",
+    "emptyHint": "Sigue a los creadores que te gustan. Si comparten una película, aparecerá aquí.",
+    "guestHint": "Inicia sesión para ver novedades de los creadores que sigues.",
+    "emptyCta": "Ver creadores"
   }
 }

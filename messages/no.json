@@ -5,9 +5,10 @@
       "creators": "Skapere",
       "creator": "Studio",
       "profile": "Min profil",
+      "shareProfile": "Del profilen min",
       "payout": "Utbetaling",
       "klub": "Klubbrommet",
-      "shareProfile": "Del profilen min"
+      "inbox": "Innboks"
     },
     "language": "Bytt språk"
   },
@@ -557,7 +558,14 @@
     "reviewNote": "Redaksjonen gjennomgår alle opplastinger før en film kan bli offentlig. Typisk svartid er et par dager. Ventetiden er kurateringsfilteret: det holder spam og reklame ute, slik at katalogen kun består av dokumentarer. Kladde kan slettes her inntil publisering.",
     "keepScreenOn": "Hold skjermen våken mens arbeidet pågår. Hvis telefonen går i dvale (f.eks. ved lavt batteri), avbrytes det. Siden ber selv om å holde skjermen våken når telefonen tillater det.",
     "batteryLow": "Telefonen har bare ca. {percent} % batteri og lader ikke. Koble til en lader før du laster opp og genererer. En film krever undertekster (13 språk) og en trailer før den kan publiseres, og pipelinene tar minutter av batteriet.",
-    "aiLabel": "Filmens innhold inneholder AI-generert materiale (f.eks. bilder, stemmer eller musikk)."
+    "aiLabel": "Filmens innhold inneholder AI-generert materiale (f.eks. bilder, stemmer eller musikk).",
+    "shareFollowers": "Del med dine følgere",
+    "shareFollowersSending": "Deler...",
+    "shareFollowersAlready": "Allerede delt",
+    "shareFollowersFailed": "Kunne ikke dele akkurat nå. Prøv igjen senere.",
+    "shareFollowersZero": "Ingen følgere ennå. Del gjerne senere når flere følger deg.",
+    "shareFollowersHint": "Dine følgere får filmen i innboksen når du trykker.",
+    "shareFollowersCount": "{count, plural, =0 {Ingen av dine følgere fikk meldingen} one {# følger fikk filmen i innboksen} other {# følgere fikk filmen i innboksen}}"
   },
   "profile": {
     "loginTitle": "Logg inn for å se profilen din",
@@ -805,5 +813,14 @@
   },
   "aiBadge": {
     "title": "Inneholder AI-generert materiale"
+  },
+  "indbakke": {
+    "eyebrow": "Nytt fra de du følger",
+    "title": "Innboksen",
+    "subtitle": "Filmer som de skaperne du følger har valgt å dele med deg. Ingen meldinger fra noen andre.",
+    "emptyTitle": "Innboksen din er tom",
+    "emptyHint": "Følg skaperne du liker. Deler de en film, havner den her.",
+    "guestHint": "Logg inn for å se nytt fra skaperne du følger.",
+    "emptyCta": "Se skaperne"
   }
 }

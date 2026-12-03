@@ -5,9 +5,10 @@
       "creators": "Criadores",
       "creator": "Estúdio",
       "profile": "Meu perfil",
+      "shareProfile": "Compartilhar meu perfil",
       "payout": "Pagamento",
       "klub": "Sala do Clube",
-      "shareProfile": "Compartilhar meu perfil"
+      "inbox": "Caixa de entrada"
     },
     "language": "Mudar idioma"
   },
@@ -557,7 +558,14 @@
     "reviewNote": "A edição revisa todos os uploads antes que um filme possa ser público. O tempo de resposta típico é de alguns dias. O tempo de espera é o filtro da curadoria: ele mantém spam e anúncios fora, para que o catálogo consista apenas em documentários. O rascunho pode ser excluído aqui até a publicação.",
     "keepScreenOn": "Mantenha a tela acordada enquanto o trabalho está em andamento. Se o telefone entrar em modo de espera (por exemplo, devido à bateria baixa), isso será interrompido. A página pede para manter a tela acordada quando o telefone permite.",
     "batteryLow": "O telefone tem apenas cerca de {percent} % de bateria e não está carregando. Conecte um carregador antes de fazer o upload e gerar. Um filme requer legendas (13 idiomas) e um trailer antes de ser publicado, e os pipelines consomem minutos de bateria.",
-    "aiLabel": "O conteúdo do filme contém material gerado por IA (por exemplo, imagens, vozes ou música)."
+    "aiLabel": "O conteúdo do filme contém material gerado por IA (por exemplo, imagens, vozes ou música).",
+    "shareFollowers": "Compartilhar com seus seguidores",
+    "shareFollowersSending": "Compartilhando...",
+    "shareFollowersAlready": "Já compartilhado",
+    "shareFollowersFailed": "Não foi possível compartilhar agora. Tente novamente mais tarde.",
+    "shareFollowersZero": "Ainda não há seguidores. Compartilhe mais tarde, quando mais pessoas estiverem te seguindo.",
+    "shareFollowersHint": "Seus seguidores receberão o filme na caixa de entrada quando você clicar.",
+    "shareFollowersCount": "{count, plural, =0 {Nenhum dos seus seguidores recebeu a mensagem} one {# seguidor recebeu o filme na caixa de entrada} other {# seguidores receberam o filme na caixa de entrada}}"
   },
   "profile": {
     "loginTitle": "Faça login para ver seu perfil",
@@ -805,5 +813,14 @@
   },
   "aiBadge": {
     "title": "Contém material gerado por IA"
+  },
+  "indbakke": {
+    "eyebrow": "Novidades de quem você segue",
+    "title": "Caixa de entrada",
+    "subtitle": "Filmes que os criadores que você segue escolheram compartilhar com você. Nenhuma mensagem de mais ninguém.",
+    "emptyTitle": "Sua caixa de entrada está vazia",
+    "emptyHint": "Siga os criadores que você gosta. Se eles compartilharem um filme, ele aparecerá aqui.",
+    "guestHint": "Faça login para ver novidades dos criadores que você segue.",
+    "emptyCta": "Ver criadores"
   }
 }

@@ -5,9 +5,10 @@
       "creators": "Tekijät",
       "creator": "Studio",
       "profile": "Oma profiili",
+      "shareProfile": "Jaa profiilini",
       "payout": "Maksut",
       "klub": "Klubihuone",
-      "shareProfile": "Jaa profiilini"
+      "inbox": "Saapuneet"
     },
     "language": "Vaihda kieltä"
   },
@@ -557,7 +558,14 @@
     "reviewNote": "Toimitus tarkistaa kaikki lataukset ennen kuin elokuva voi tulla julkiseksi. Tyypillinen vastausaika on muutama päivä. Odotusaika on kuratoinnin suodatin: se pitää roskapostin ja mainokset loitolla, jotta luettelo koostuu vain dokumenteista. Luonnos voidaan poistaa täällä ennen julkaisua.",
     "keepScreenOn": "Pidä näyttö hereillä, kun työskentely on käynnissä. Jos puhelin siirtyy lepotilaan (esim. akun ollessa alhainen), se keskeytyy. Sivusto pyytää itse pitämään näytön hereillä, kun puhelin sen sallii.",
     "batteryLow": "Puhelimessa on vain noin {percent} % akkua eikä se lataa. Liitä laturi ennen kuin lataat ja tuotat. Elokuva vaatii tekstitykset (13 kieltä) ja trailerin ennen kuin se voidaan julkaista, ja putkistot vievät minuutteja akusta.",
-    "aiLabel": "Elokuvan sisältö sisältää tekoälyn tuottamaa materiaalia (esim. kuvia, ääniä tai musiikkia)."
+    "aiLabel": "Elokuvan sisältö sisältää tekoälyn tuottamaa materiaalia (esim. kuvia, ääniä tai musiikkia).",
+    "shareFollowers": "Jaa seuraajillesi",
+    "shareFollowersSending": "Jaetaan...",
+    "shareFollowersAlready": "Jo jaettu",
+    "shareFollowersFailed": "Ei voitu jakaa juuri nyt. Yritä myöhemmin uudelleen.",
+    "shareFollowersZero": "Ei vielä seuraajia. Jaa myöhemmin, kun sinulla on enemmän seuraajia.",
+    "shareFollowersHint": "Seuraajasi saavat elokuvan postilaatikkoonsa, kun painat.",
+    "shareFollowersCount": "{count, plural, =0 {Yksikään seuraajistasi ei saanut viestiä} one {# seuraaja sai elokuvan postilaatikkoonsa} other {# seuraajaa sai elokuvan postilaatikkoonsa}}"
   },
   "profile": {
     "loginTitle": "Kirjaudu sisään nähdäksesi profiilisi",
@@ -805,5 +813,14 @@
   },
   "aiBadge": {
     "title": "Sisältää AI:lla luotua materiaalia"
+  },
+  "indbakke": {
+    "eyebrow": "Uutta seuraamiltasi",
+    "title": "Saapuneet",
+    "subtitle": "Elokuvat, jotka seuraamasi tekijät ovat valinneet jakaa kanssasi. Ei viestejä muilta.",
+    "emptyTitle": "Saapuneet-kansiosi on tyhjä",
+    "emptyHint": "Seuraa tekijöitä, joista pidät. Kun he jakavat elokuvan, se ilmestyy tänne.",
+    "guestHint": "Kirjaudu sisään nähdäksesi uutta seuraamiltasi tekijöiltä.",
+    "emptyCta": "Katso tekijät"
   }
 }

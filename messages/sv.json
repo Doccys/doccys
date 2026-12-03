@@ -5,9 +5,10 @@
       "creators": "Skapare",
       "creator": "Studio",
       "profile": "Min profil",
+      "shareProfile": "Dela min profil",
       "payout": "Utbetalning",
       "klub": "Klubbens rum",
-      "shareProfile": "Dela min profil"
+      "inbox": "Inkorg"
     },
     "language": "Byt språk"
   },
@@ -557,7 +558,14 @@
     "reviewNote": "Redaktionen granskar alla uppladdningar innan en film kan bli offentlig. Typisk svarstid är ett par dagar. Väntetiden är kurateringsfiltrering: den håller spam och annonser borta, så katalogen består endast av dokumentärer. Utkastet kan raderas här fram till publicering.",
     "keepScreenOn": "Håll skärmen vaken medan arbetet pågår. Om telefonen går i viloläge (t.ex. vid låg batterinivå) avbryts det. Sidan ber själv om att hålla skärmen vaken när telefonen tillåter det.",
     "batteryLow": "Telefonen har bara ca. {percent} % batteri och laddar inte. Anslut en laddare innan du laddar upp och genererar. En film kräver undertexter (13 språk) och en trailer innan den kan publiceras, och pipelinerna tar minuter i taget av batteriet.",
-    "aiLabel": "Filmens innehåll innehåller AI-genererat material (t.ex. bilder, röster eller musik)."
+    "aiLabel": "Filmens innehåll innehåller AI-genererat material (t.ex. bilder, röster eller musik).",
+    "shareFollowers": "Dela till dina följare",
+    "shareFollowersSending": "Delar...",
+    "shareFollowersAlready": "Redan delad",
+    "shareFollowersFailed": "Kunde inte dela just nu. Försök igen senare.",
+    "shareFollowersZero": "Inga följare ännu. Dela gärna senare när fler följer dig.",
+    "shareFollowersHint": "Dina följare får filmen i sin inkorg när du trycker.",
+    "shareFollowersCount": "{count, plural, =0 {Ingen av dina följare fick meddelandet} one {# följare fick filmen i sin inkorg} other {# följare fick filmen i sin inkorg}}"
   },
   "profile": {
     "loginTitle": "Logga in för att se din profil",
@@ -805,5 +813,14 @@
   },
   "aiBadge": {
     "title": "Innehåller AI-genererat material"
+  },
+  "indbakke": {
+    "eyebrow": "Nytt från dem du följer",
+    "title": "Inkorgen",
+    "subtitle": "Filmer som de skapare du följer har valt att dela med dig. Inga meddelanden från någon annan.",
+    "emptyTitle": "Din inkorg är tom",
+    "emptyHint": "Följ de skapare du gillar. När de delar en film, hamnar den här.",
+    "guestHint": "Logga in för att se nytt från de skapare du följer.",
+    "emptyCta": "Se skaparna"
   }
 }

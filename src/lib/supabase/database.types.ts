@@ -579,6 +579,26 @@ export type KlubPostUpdate = {
   pinned?: boolean;
 };
 
+/* ---------- seer_nyt (seer-indbakken, 20261203) ---------- */
+
+export type SeerNytRow = {
+  id: string;
+  /** modtageren — RLS læsning/markering kræver auth.uid() = user_id */
+  user_id: string;
+  /** TEXT — creators.id er ikke uuid */
+  creator_id: string;
+  film_slug: string;
+  created_at: string;
+  /** null = ulæst; sat af seeren ved klik */
+  read_at: string | null;
+};
+
+/** updates via PostgREST kan kun ramme read_at (vagten afviser alt
+ *  andet i hvert fald — typen gør loven klar allerede i UI'et) */
+export type SeerNytUpdate = {
+  read_at?: string | null;
+};
+
 export type NotifyWaitlistRow = {
   id: string;
   /** gemmes som indsendt — unique-index på lower(trim(email)) håndhæver
@@ -903,6 +923,24 @@ export type Database = {
         Update: never;
         Relationships: [];
       };
+      seer_nyt: {
+        Row: SeerNytRow;
+        /** seer-indbakken: kun læsning/markering af EGNE rækker;
+         *  oprettelse sker KUN via del_til_foelgere (security definer)
+         *  — ingen insert-policy for klienter */
+        Insert: never;
+        /** update-vagten (trg_seer_nyt_kun_laest) tillader KUN read_at */
+        Update: SeerNytUpdate;
+        Relationships: [
+          {
+            foreignKeyName: "seer_nyt_film_slug_fkey";
+            columns: ["film_slug"];
+            isOneToOne: false;
+            referencedRelation: "documentaries";
+            referencedColumns: ["slug"];
+          },
+        ];
+      };
       notify_waitlist: {
         Row: NotifyWaitlistRow;
         /** fangst-liste: insetbar af hvem-som-helst (RLS insert-policy),
@@ -1045,6 +1083,13 @@ export type Database = {
          *  tilladt) — kaldes kun af signup-ruten (service role);
          *  triggerne bruger samme prædikat (20261002_user_handles) */
         Returns: boolean;
+      };
+      del_til_foelgere: {
+        Args: { p_slug: string };
+        /** jsonb: { foelgere, delt } — skaberens "Del til følgere"-knap;
+         *  delt/foelgere-tallet læses af StudioShareFollowersButton
+         *  (20261203_seer_indbakke) */
+        Returns: unknown;
       };
     };
     Enums: {

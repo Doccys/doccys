@@ -3,6 +3,7 @@ import StudioDeleteFilmButton from "@/components/creator/StudioDeleteFilmButton"
 import StudioSubtitleGenerator from "@/components/creator/StudioSubtitleGenerator";
 import StudioTrailerGenerator from "@/components/creator/StudioTrailerGenerator";
 import StudioShareRow from "@/components/creator/StudioShareRow";
+import StudioShareFollowersButton from "@/components/creator/StudioShareFollowersButton";
 import StudioRetentionChart from "@/components/creator/StudioRetentionChart";
 import { getFilmSubtitleStatuses } from "@/lib/data/subtitles";
 import { getFilmTrailerStatus } from "@/lib/data/trailers";
@@ -176,6 +177,12 @@ export default async function StudioFilmList({ films }: { films: Documentary[] }
             {/* Del & indlejr — kun for publicerede film: kladder har
                 intet offentligt watch-link at dele. */}
             {!draft && <StudioShareRow slug={film.slug} title={film.title} />}
+
+            {/* Del til følgere (seer-indbakken): skaberens annoncerings-
+                knap. Kun publicerede — RPC'en afviser kladder server-
+                side; kladder viser derfor overhovedet ikke knappen.
+                Pre-migration viser klikket pæn fejl-tekst (graceful). */}
+            {!draft && <StudioShareFollowersButton slug={film.slug} />}
 
             {draft && (
               <div className="mt-4 max-w-xl">

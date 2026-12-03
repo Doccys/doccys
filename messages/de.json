@@ -5,9 +5,10 @@
       "creators": "Creators",
       "creator": "Studio",
       "profile": "Mein Profil",
+      "shareProfile": "Teilen Sie mein Profil",
       "payout": "Auszahlung",
       "klub": "Clubraum",
-      "shareProfile": "Teilen Sie mein Profil"
+      "inbox": "Posteingang"
     },
     "language": "Sprache wechseln"
   },
@@ -557,7 +558,14 @@
     "reviewNote": "Die Redaktion überprüft alle Uploads, bevor ein Film öffentlich werden kann. Die typische Bearbeitungszeit beträgt ein paar Tage. Die Wartezeit ist der Filter der Kuratierung: Sie hält Spam und Werbung fern, sodass das Katalog nur aus Dokumentarfilmen besteht. Der Entwurf kann hier bis zur Veröffentlichung gelöscht werden.",
     "keepScreenOn": "Halten Sie den Bildschirm wach, während die Arbeit läuft. Wenn das Telefon in den Ruhezustand wechselt (z. B. bei niedrigem Akku), wird es unterbrochen. Die Seite bittet selbst darum, den Bildschirm wach zu halten, wenn das Telefon es zulässt.",
     "batteryLow": "Das Telefon hat nur ca. {percent} % Akku und lädt nicht. Schließen Sie ein Ladegerät an, bevor Sie hochladen und generieren. Ein Film benötigt Untertitel (13 Sprachen) und einen Trailer, bevor er veröffentlicht werden kann, und die Pipelines verbrauchen Minuten des Akkus.",
-    "aiLabel": "Der Inhalt des Films enthält KI-generiertes Material (z. B. Bilder, Stimmen oder Musik)."
+    "aiLabel": "Der Inhalt des Films enthält KI-generiertes Material (z. B. Bilder, Stimmen oder Musik).",
+    "shareFollowers": "Teile mit deinen Followern",
+    "shareFollowersSending": "Wird geteilt...",
+    "shareFollowersAlready": "Bereits geteilt",
+    "shareFollowersFailed": "Konnte gerade nicht geteilt werden. Bitte versuche es später erneut.",
+    "shareFollowersZero": "Noch keine Follower. Teile gerne später, wenn dir mehr folgen.",
+    "shareFollowersHint": "Deine Follower erhalten den Film in ihrem Posteingang, wenn du drückst.",
+    "shareFollowersCount": "{count, plural, =0 {Keiner deiner Follower hat die Nachricht erhalten} one {# Follower hat den Film in seinem Posteingang erhalten} other {# Follower haben den Film in ihrem Posteingang erhalten}}"
   },
   "profile": {
     "loginTitle": "Melde dich an, um dein Profil zu sehen",
@@ -805,5 +813,14 @@
   },
   "aiBadge": {
     "title": "Enthält KI-generierte Inhalte"
+  },
+  "indbakke": {
+    "eyebrow": "Neuigkeiten von denen, denen Sie folgen",
+    "title": "Posteingang",
+    "subtitle": "Filme, die die Schöpfer, denen Sie folgen, mit Ihnen teilen möchten. Keine Nachrichten von anderen.",
+    "emptyTitle": "Ihr Posteingang ist leer",
+    "emptyHint": "Folgen Sie den Schöpfern, die Sie mögen. Wenn sie einen Film teilen, landet er hier.",
+    "guestHint": "Melden Sie sich an, um Neuigkeiten von den Schöpfern zu sehen, denen Sie folgen.",
+    "emptyCta": "Schöpfer ansehen"
   }
 }

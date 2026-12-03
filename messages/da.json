@@ -7,7 +7,8 @@
       "profile": "Min profil",
       "shareProfile": "Del min profil",
       "payout": "Udbetaling",
-      "klub": "Klubstuen"
+      "klub": "Klubstuen",
+      "inbox": "Indbakke"
     },
     "language": "Skift sprog"
   },
@@ -590,7 +591,14 @@
     "talThComments": "Kommentarer",
     "talThLikes": "Likes",
     "talNoSessions": "Ingen afspilninger endnu",
-    "aiLabel": "Filmens indhold indeholder AI-genereret materiale (fx billeder, stemmer eller musik)."
+    "aiLabel": "Filmens indhold indeholder AI-genereret materiale (fx billeder, stemmer eller musik).",
+    "shareFollowers": "Del til dine følgere",
+    "shareFollowersSending": "Deler...",
+    "shareFollowersAlready": "Allerede delt",
+    "shareFollowersFailed": "Kunne ikke dele lige nu. Prøv igen senere.",
+    "shareFollowersZero": "Ingen følgere endnu. Del gerne senere, når flere følger dig.",
+    "shareFollowersHint": "Dine følgere får filmen ind i deres indbakke, når du trykker.",
+    "shareFollowersCount": "{count, plural, =0 {Ingen af dine følgere fik beskeden} one {# følger fik filmen i deres indbakke} other {# følgere fik filmen i deres indbakke}}"
   },
   "profile": {
     "loginTitle": "Log ind for at se din profil",
@@ -805,5 +813,14 @@
   },
   "aiBadge": {
     "title": "Indeholder AI-genereret materiale"
+  },
+  "indbakke": {
+    "eyebrow": "Nyt fra dem du følger",
+    "title": "Indbakken",
+    "subtitle": "Film, som de skabere du følger har valgt at dele med dig. Ingen beskeder fra nogen andre.",
+    "emptyTitle": "Din indbakke er tom",
+    "emptyHint": "Følg de skabere du kan lide. Deler de en film, lander den her.",
+    "guestHint": "Log ind for at se nyt fra de skabere, du følger.",
+    "emptyCta": "Se skaberne"
   }
 }

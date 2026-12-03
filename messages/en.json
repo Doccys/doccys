@@ -5,9 +5,10 @@
       "creators": "Creators",
       "creator": "Studio",
       "profile": "My profile",
+      "shareProfile": "Share my profile",
       "payout": "Payouts",
       "klub": "The Club Room",
-      "shareProfile": "Share my profile"
+      "inbox": "Inbox"
     },
     "language": "Change language"
   },
@@ -557,7 +558,14 @@
     "reviewNote": "The editorial team reviews all uploads before a film can be made public. Typical response time is a few days. The waiting time is the filter of curation: it keeps spam and advertisements out, so the catalog consists only of documentaries. The draft can be deleted here until publication.",
     "keepScreenOn": "Keep the screen awake while the work is running. If the phone goes to sleep (e.g., due to low battery), it will be interrupted. The page itself requests to keep the screen awake when the phone allows it.",
     "batteryLow": "The phone has only about {percent} % battery and is not charging. Connect a charger before you upload and generate. A film requires subtitles (13 languages) and a trailer before it can be published, and the pipelines take minutes at a time from the battery.",
-    "aiLabel": "The film's content includes AI-generated material (e.g., images, voices, or music)."
+    "aiLabel": "The film's content includes AI-generated material (e.g., images, voices, or music).",
+    "shareFollowers": "Share with your followers",
+    "shareFollowersSending": "Sharing...",
+    "shareFollowersAlready": "Already shared",
+    "shareFollowersFailed": "Could not share right now. Please try again later.",
+    "shareFollowersZero": "No followers yet. Feel free to share later when more people follow you.",
+    "shareFollowersHint": "Your followers will receive the film in their inbox when you press.",
+    "shareFollowersCount": "{count, plural, =0 {None of your followers received the message} one {# follower received the film in their inbox} other {# followers received the film in their inbox}}"
   },
   "profile": {
     "loginTitle": "Log in to see your profile",
@@ -805,5 +813,14 @@
   },
   "aiBadge": {
     "title": "Contains AI-generated content"
+  },
+  "indbakke": {
+    "eyebrow": "News from those you follow",
+    "title": "Inbox",
+    "subtitle": "Films shared with you by the creators you follow. No messages from anyone else.",
+    "emptyTitle": "Your inbox is empty",
+    "emptyHint": "Follow the creators you like. When they share a film, it will appear here.",
+    "guestHint": "Log in to see updates from the creators you follow.",
+    "emptyCta": "View creators"
   }
 }

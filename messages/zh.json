@@ -5,9 +5,10 @@
       "creators": "创作者",
       "creator": "工作室",
       "profile": "我的资料",
+      "shareProfile": "分享我的个人资料",
       "payout": "付款",
       "klub": "俱乐部休息室",
-      "shareProfile": "分享我的个人资料"
+      "inbox": "收件箱"
     },
     "language": "切换语言"
   },
@@ -557,7 +558,14 @@
     "reviewNote": "编辑会审核所有上传的内容，才能使影片公开。通常的响应时间为几天。等待时间是策展的过滤器：它阻止垃圾邮件和广告，使目录仅包含纪录片。草稿可以在发布之前在此处删除。",
     "keepScreenOn": "在工作进行时保持屏幕常亮。如果手机进入休眠状态（例如电量低），工作将中断。该页面会请求在手机允许时保持屏幕常亮。",
     "batteryLow": "手机仅剩约 {percent} % 电量且未充电。在上传和生成之前，请连接充电器。影片需要字幕（13 种语言）和预告片才能发布，管道会消耗几分钟的电量。",
-    "aiLabel": "影片内容包含AI生成的材料（例如图像、声音或音乐）。"
+    "aiLabel": "影片内容包含AI生成的材料（例如图像、声音或音乐）。",
+    "shareFollowers": "分享给你的粉丝",
+    "shareFollowersSending": "正在分享...",
+    "shareFollowersAlready": "已分享",
+    "shareFollowersFailed": "暂时无法分享。请稍后再试。",
+    "shareFollowersZero": "还没有粉丝。等有更多粉丝时再分享吧。",
+    "shareFollowersHint": "当你点击时，你的粉丝会在他们的收件箱中收到这部电影。",
+    "shareFollowersCount": "{count, plural, =0 {没有粉丝收到消息} one {# 位粉丝在收件箱中收到了电影} other {# 位粉丝在收件箱中收到了电影}}"
   },
   "profile": {
     "loginTitle": "登录以查看您的个人资料",
@@ -805,5 +813,14 @@
   },
   "aiBadge": {
     "title": "包含AI生成的材料"
+  },
+  "indbakke": {
+    "eyebrow": "您关注的人的新动态",
+    "title": "收件箱",
+    "subtitle": "您关注的创作者选择与您分享的电影。没有其他人的消息。",
+    "emptyTitle": "您的收件箱是空的",
+    "emptyHint": "关注您喜欢的创作者。他们分享的电影会出现在这里。",
+    "guestHint": "登录以查看您关注的创作者的新动态。",
+    "emptyCta": "查看创作者"
   }
 }

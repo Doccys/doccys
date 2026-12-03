@@ -5,9 +5,10 @@
       "creators": "Creatori",
       "creator": "Studio",
       "profile": "Il mio profilo",
+      "shareProfile": "Condividi il mio profilo",
       "payout": "Pagamento",
       "klub": "Sala Club",
-      "shareProfile": "Condividi il mio profilo"
+      "inbox": "Posta in arrivo"
     },
     "language": "Cambia lingua"
   },
@@ -557,7 +558,14 @@
     "reviewNote": "La redazione esamina tutti i caricamenti prima che un film possa diventare pubblico. Il tempo di risposta tipico è di un paio di giorni. Il tempo di attesa è il filtro della curatela: tiene lontano spam e pubblicità, in modo che il catalogo contenga solo documentari. La bozza può essere eliminata qui fino alla pubblicazione.",
     "keepScreenOn": "Mantieni lo schermo attivo mentre il lavoro è in corso. Se il telefono va in standby (ad esempio, a causa di batteria bassa), il processo verrà interrotto. La pagina richiede di mantenere lo schermo attivo quando il telefono lo consente.",
     "batteryLow": "Il telefono ha solo circa il {percent} % di batteria e non si sta caricando. Collega un caricabatterie prima di caricare e generare. Un film richiede sottotitoli (13 lingue) e un trailer prima di poter essere pubblicato, e le pipeline consumano minuti di batteria alla volta.",
-    "aiLabel": "Il contenuto del film contiene materiale generato da AI (ad esempio immagini, voci o musica)."
+    "aiLabel": "Il contenuto del film contiene materiale generato da AI (ad esempio immagini, voci o musica).",
+    "shareFollowers": "Condividi con i tuoi follower",
+    "shareFollowersSending": "Condivisione in corso...",
+    "shareFollowersAlready": "Già condiviso",
+    "shareFollowersFailed": "Impossibile condividere al momento. Riprova più tardi.",
+    "shareFollowersZero": "Ancora nessun follower. Condividi più tardi, quando avrai più follower.",
+    "shareFollowersHint": "I tuoi follower riceveranno il film nella loro casella di posta quando premi.",
+    "shareFollowersCount": "{count, plural, =0 {Nessuno dei tuoi follower ha ricevuto il messaggio} one {# follower ha ricevuto il film nella loro casella di posta} other {# follower hanno ricevuto il film nella loro casella di posta}}"
   },
   "profile": {
     "loginTitle": "Accedi per vedere il tuo profilo",
@@ -805,5 +813,14 @@
   },
   "aiBadge": {
     "title": "Contiene materiale generato da AI"
+  },
+  "indbakke": {
+    "eyebrow": "Novità da chi segui",
+    "title": "Posta in arrivo",
+    "subtitle": "Film che i creatori che segui hanno scelto di condividere con te. Nessun messaggio da altri.",
+    "emptyTitle": "La tua posta in arrivo è vuota",
+    "emptyHint": "Segui i creatori che ti piacciono. Se condividono un film, lo troverai qui.",
+    "guestHint": "Accedi per vedere le novità dai creatori che segui.",
+    "emptyCta": "Scopri i creatori"
   }
 }

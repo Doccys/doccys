@@ -1,0 +1,102 @@
+"use client";
+
+import { Link } from "@/i18n/navigation";
+import { useLocale, useTranslations } from "next-intl";
+import { createClient } from "@/lib/supabase/client";
+import type { NytBesked } from "@/lib/data/indbakke";
+
+/**
+ * Indbakke-listen (seer-indbakken). Klik på en besked: markerer den
+ * læst (egen række via RLS — browser-klienten, SaveFilmButton-
+ * mønsteret, ingen API-rute) og navigerer til filmen. Beskeder er
+ * rent meddelelser: der er ingen svar-mulighed, ingen tråde.
+ *
+ * Pre-migration (tabellen mangler) har serveren allerede givet
+ * beskeder = [ ] — siden viser den pæne tom-tilstand.
+ */
+export default function IndbakkeListe({
+  beskeder,
+  indlogget,
+}: {
+  beskeder: NytBesked[];
+  indlogget: boolean;
+}) {
+  const t = useTranslations("indbakke");
+  const authT = useTranslations("auth");
+  const locale = useLocale();
+
+  if (beskeder.length === 0) {
+    return (
+      <div className="mt-10 rounded-xl border border-smoke bg-onyx px-6 py-8 text-center">
+        <p className="font-display text-lg text-bone">{t("emptyTitle")}</p>
+        <p className="mt-2 text-sm leading-relaxed text-ash">
+          {indlogget ? t("emptyHint") : t("guestHint")}
+        </p>
+        {indlogget ? (
+          <Link
+            href="/creators"
+            className="mt-4 inline-block rounded-full border border-champagne/50 px-4 py-2 text-xs tracking-wide text-champagne transition-colors hover:bg-champagne/10"
+          >
+            {t("emptyCta")}
+          </Link>
+        ) : (
+          <Link
+            href="/login"
+            className="mt-4 inline-block rounded-full border border-champagne/50 px-4 py-2 text-xs tracking-wide text-champagne transition-colors hover:bg-champagne/10"
+          >
+            {authT("login")}
+          </Link>
+        )}
+      </div>
+    );
+  }
+
+  function markLaest(id: string) {
+    try {
+      const supabase = createClient();
+      // ild og glem: navigationen kan udløse før svaret lander; DB-en
+      // har allerede modtaget opdateringen (egen række via RLS)
+      void supabase
+        .from("seer_nyt")
+        .update({ read_at: new Date().toISOString() })
+        .eq("id", id);
+    } catch {
+      // intet browser-klient-miljø — navigationen virker stadig
+    }
+  }
+
+  return (
+    <ul className="mt-10 space-y-3">
+      {beskeder.map((b) => (
+        <li key={b.id}>
+          <Link
+            href={`/watch/${b.filmSlug}`}
+            onClick={() => markLaest(b.id)}
+            className={`flex items-center gap-4 rounded-xl border bg-onyx px-5 py-4 transition-colors hover:border-champagne/40 ${
+              b.laest ? "border-smoke" : "border-champagne/30"
+            }`}
+          >
+            <span
+              aria-hidden="true"
+              className={`h-2.5 w-2.5 shrink-0 rounded-full ${
+                b.laest ? "bg-transparent ring-1 ring-smoke" : "bg-champagne"
+              }`}
+            />
+            <span className="min-w-0 flex-1">
+              <span className="block truncate text-sm text-bone">
+                {b.filmTitle}
+              </span>
+              <span className="mt-0.5 block truncate text-xs text-ash">
+                {b.creatorName}
+                {` · ${new Date(b.createdAt).toLocaleDateString(locale, {
+                  day: "numeric",
+                  month: "short",
+                })}`}
+              </span>
+            </span>
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}

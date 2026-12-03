@@ -32,6 +32,10 @@ export default function UserMenu() {
   // egen skaber-profil (hvis kontoen ejer én) — styrer om rullemenuen
   // viser "Udbetaling"-linket. creators er offentligt læsbar (RLS).
   const [creatorHandle, setCreatorHandle] = useState<string | null>(null);
+  // ulæste beskeder i seer-indbakken ("Nyt fra dem du følger") —
+  // tælleren læses ved login/åbning (egen rækker via RLS); pre-
+  // migration (tabellen mangler) lander 0 og badge-blad forsvinder.
+  const [ulaestNyt, setUlaestNyt] = useState(0);
   // brugerens henvisningskode (RLS: egen række) — bruges af
   // "Del min profil"-punktet, der kopierer profil-linket med koden.
   const [refCode, setRefCode] = useState<string | null>(null);
@@ -79,6 +83,25 @@ export default function UserMenu() {
       .maybeSingle()
       .then(({ data }) => setRefCode(data?.code ?? null));
   }, [user]);
+
+  // Ulæste i indbakken — læses ved login og hver gang menuen åbnes
+  // (så markerede beskeder rygger tælleren uden side-reload).
+  useEffect(() => {
+    if (!user || !open) return;
+    const supabase = createClient();
+    void supabase
+      .from("seer_nyt")
+      .select("read_at", { count: "exact", head: true })
+      .eq("user_id", user.id)
+      .is("read_at", null)
+      .then(({ count, error }) => {
+        if (error) {
+          setUlaestNyt(0); // pre-migration/fejl = intet badge
+          return;
+        }
+        setUlaestNyt(count ?? 0);
+      });
+  }, [user, open]);
 
   // Close the dropdown on clicks outside (same pattern as LanguageSwitcher).
   useEffect(() => {
@@ -181,6 +204,22 @@ export default function UserMenu() {
             className="block px-4 py-2 text-xs text-ash transition-colors hover:bg-smoke/30 hover:text-bone"
           >
             {navT("nav.profile")}
+          </Link>
+          {/* Seer-indbakken ("Nyt fra dem du følger", 3/12): individuelt
+              menupunkt fra start (brugerens ønske) — sidens tom-tilstand
+              håndterer selv konti uden følger. Badge = ulæste. */}
+          <Link
+            href="/indbakke"
+            role="menuitem"
+            onClick={() => setOpen(false)}
+            className="flex items-center justify-between gap-3 px-4 py-2 text-xs text-ash transition-colors hover:bg-smoke/30 hover:text-bone"
+          >
+            {navT("nav.inbox")}
+            {ulaestNyt > 0 && (
+              <span className="rounded-full bg-champagne px-1.5 py-0.5 text-[10px] font-medium text-noir">
+                {ulaestNyt}
+              </span>
+            )}
           </Link>
           {/* Del min profil (under "Min profil" — brugerens ønske 14/
               11): kopierer skaberprofil-linket med henvisnings-koden.
