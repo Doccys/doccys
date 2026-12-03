@@ -587,7 +587,10 @@ export type SeerNytRow = {
   user_id: string;
   /** TEXT — creators.id er ikke uuid */
   creator_id: string;
-  film_slug: string;
+  /** film-deling: null på opslag-deling (chk_seer_nyt_ekst: exakt én) */
+  film_slug: string | null;
+  /** tavle-opslag-deling (20261204): null på film-deling */
+  post_id: string | null;
   created_at: string;
   /** null = ulæst; sat af seeren ved klik */
   read_at: string | null;
@@ -926,8 +929,9 @@ export type Database = {
       seer_nyt: {
         Row: SeerNytRow;
         /** seer-indbakken: kun læsning/markering af EGNE rækker;
-         *  oprettelse sker KUN via del_til_foelgere (security definer)
-         *  — ingen insert-policy for klienter */
+         *  oprettelse sker KUN via del_til_foelgere /
+         *  del_opslag_til_foelgere (security definer) — ingen
+         *  insert-policy for klienter */
         Insert: never;
         /** update-vagten (trg_seer_nyt_kun_laest) tillader KUN read_at */
         Update: SeerNytUpdate;
@@ -938,6 +942,13 @@ export type Database = {
             isOneToOne: false;
             referencedRelation: "documentaries";
             referencedColumns: ["slug"];
+          },
+          {
+            foreignKeyName: "seer_nyt_post_id_fkey";
+            columns: ["post_id"];
+            isOneToOne: false;
+            referencedRelation: "creator_posts";
+            referencedColumns: ["id"];
           },
         ];
       };
@@ -1089,6 +1100,12 @@ export type Database = {
         /** jsonb: { foelgere, delt } — skaberens "Del til følgere"-knap;
          *  delt/foelgere-tallet læses af StudioShareFollowersButton
          *  (20261203_seer_indbakke) */
+        Returns: unknown;
+      };
+      del_opslag_til_foelgere: {
+        Args: { p_post_id: string };
+        /** jsonb: { foelgere, delt } — tick boksen på opslagstavlen
+         *  ("inbox share", 20261204_seer_nyt_opslag) */
         Returns: unknown;
       };
     };

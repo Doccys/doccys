@@ -65,12 +65,27 @@ export default function IndbakkeListe({
     }
   }
 
+  function besoedHref(b: NytBesked): string {
+    if (b.type === "film" && b.filmSlug) return `/watch/${b.filmSlug}`;
+    // opslingen bor på skaberprofilens tavle; handle mangler → listen
+    return b.creatorHandle ? `/creator/${b.creatorHandle}` : "/creators";
+  }
+
+  function beskedOverst(b: NytBesked): string {
+    if (b.type === "opslag" && b.opslagTekst) {
+      // første linje, kortet
+      const linje = b.opslagTekst.split("\n")[0].trim();
+      return linje.length > 90 ? `${linje.slice(0, 90)}…` : linje;
+    }
+    return b.filmTitle ?? "";
+  }
+
   return (
     <ul className="mt-10 space-y-3">
       {beskeder.map((b) => (
         <li key={b.id}>
           <Link
-            href={`/watch/${b.filmSlug}`}
+            href={besoedHref(b)}
             onClick={() => markLaest(b.id)}
             className={`flex items-center gap-4 rounded-xl border bg-onyx px-5 py-4 transition-colors hover:border-champagne/40 ${
               b.laest ? "border-smoke" : "border-champagne/30"
@@ -83,8 +98,13 @@ export default function IndbakkeListe({
               }`}
             />
             <span className="min-w-0 flex-1">
+              {b.type === "opslag" && (
+                <span className="mb-0.5 block text-[10px] uppercase tracking-[0.2em] text-champagne/70">
+                  {t("typeOpslag")}
+                </span>
+              )}
               <span className="block truncate text-sm text-bone">
-                {b.filmTitle}
+                {beskedOverst(b)}
               </span>
               <span className="mt-0.5 block truncate text-xs text-ash">
                 {b.creatorName}

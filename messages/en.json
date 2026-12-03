@@ -727,7 +727,10 @@
     "submitError": "The message could not be posted. Try again.",
     "updateError": "The message could not be saved. Try again.",
     "deleteError": "The message could not be deleted. Try again.",
-    "pinError": "Could not pin the post. There is already one pinned. Please try again."
+    "pinError": "Could not pin the post. There is already one pinned. Please try again.",
+    "inboxShare": "Share with your followers",
+    "inboxShareDone": "Sent to your followers",
+    "inboxShareFailed": "The post is saved, but sharing with followers failed. Please try again later."
   },
   "mail": {
     "tagline": "Independent documentaries. No ads. Ever.",
@@ -821,6 +824,7 @@
     "emptyTitle": "Your inbox is empty",
     "emptyHint": "Follow the creators you like. When they share a film, it will appear here.",
     "guestHint": "Log in to see updates from the creators you follow.",
-    "emptyCta": "View creators"
+    "emptyCta": "View creators",
+    "typeOpslag": "Message from the creator"
   }
 }

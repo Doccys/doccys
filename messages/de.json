@@ -727,7 +727,10 @@
     "submitError": "Die Nachricht konnte nicht gesendet werden. Bitte erneut versuchen.",
     "updateError": "Die Nachricht konnte nicht gespeichert werden. Bitte erneut versuchen.",
     "deleteError": "Die Nachricht konnte nicht gelöscht werden. Bitte erneut versuchen.",
-    "pinError": "Konnte den Beitrag nicht anheften. Es ist bereits einer angeheftet. Versuchen Sie es erneut."
+    "pinError": "Konnte den Beitrag nicht anheften. Es ist bereits einer angeheftet. Versuchen Sie es erneut.",
+    "inboxShare": "Teilen Sie mit Ihren Followern",
+    "inboxShareDone": "An Ihre Follower gesendet",
+    "inboxShareFailed": "Der Beitrag wurde gespeichert, aber das Teilen mit Followern ist fehlgeschlagen. Bitte versuchen Sie es später erneut."
   },
   "mail": {
     "tagline": "Unabhängige Dokumentationen. Keine Werbung. Niemals.",
@@ -821,6 +824,7 @@
     "emptyTitle": "Ihr Posteingang ist leer",
     "emptyHint": "Folgen Sie den Schöpfern, die Sie mögen. Wenn sie einen Film teilen, landet er hier.",
     "guestHint": "Melden Sie sich an, um Neuigkeiten von den Schöpfern zu sehen, denen Sie folgen.",
-    "emptyCta": "Schöpfer ansehen"
+    "emptyCta": "Schöpfer ansehen",
+    "typeOpslag": "Nachricht vom Ersteller"
   }
 }

@@ -727,7 +727,10 @@
     "submitError": "Inlägget kunde inte skickas. Försök igen.",
     "updateError": "Inlägget kunde inte sparas. Försök igen.",
     "deleteError": "Inlägget kunde inte tas bort. Försök igen.",
-    "pinError": "Kunde inte fästa inlägget. Det finns redan ett fäst. Försök igen."
+    "pinError": "Kunde inte fästa inlägget. Det finns redan ett fäst. Försök igen.",
+    "inboxShare": "Dela med dina följare",
+    "inboxShareDone": "Skickat till dina följare",
+    "inboxShareFailed": "Inlägget är sparat, men delningen till följare misslyckades. Försök igen senare."
   },
   "mail": {
     "tagline": "Oberoende dokumentärer. Inga annonser. Någonsin.",
@@ -821,6 +824,7 @@
     "emptyTitle": "Din inkorg är tom",
     "emptyHint": "Följ de skapare du gillar. När de delar en film, hamnar den här.",
     "guestHint": "Logga in för att se nytt från de skapare du följer.",
-    "emptyCta": "Se skaparna"
+    "emptyCta": "Se skaparna",
+    "typeOpslag": "Meddelande från skaparen"
   }
 }

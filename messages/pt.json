@@ -727,7 +727,10 @@
     "submitError": "Não foi possível enviar a postagem. Tente novamente.",
     "updateError": "Não foi possível salvar a postagem. Tente novamente.",
     "deleteError": "Não foi possível excluir a postagem. Tente novamente.",
-    "pinError": "Não foi possível fixar a postagem. Já há uma fixada. Tente novamente."
+    "pinError": "Não foi possível fixar a postagem. Já há uma fixada. Tente novamente.",
+    "inboxShare": "Compartilhar com seus seguidores",
+    "inboxShareDone": "Enviado para seus seguidores",
+    "inboxShareFailed": "A postagem foi salva, mas a partilha com os seguidores falhou. Tente novamente mais tarde."
   },
   "mail": {
     "tagline": "Documentários independentes. Sem anúncios. Nunca.",
@@ -821,6 +824,7 @@
     "emptyTitle": "Sua caixa de entrada está vazia",
     "emptyHint": "Siga os criadores que você gosta. Se eles compartilharem um filme, ele aparecerá aqui.",
     "guestHint": "Faça login para ver novidades dos criadores que você segue.",
-    "emptyCta": "Ver criadores"
+    "emptyCta": "Ver criadores",
+    "typeOpslag": "Mensagem do criador"
   }
 }

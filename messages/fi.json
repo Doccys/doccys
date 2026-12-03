@@ -727,7 +727,10 @@
     "submitError": "Viestiä ei voitu julkaista. Yritä uudelleen.",
     "updateError": "Viestiä ei voitu tallentaa. Yritä uudelleen.",
     "deleteError": "Viestiä ei voitu poistaa. Yritä uudelleen.",
-    "pinError": "Ilmoitusta ei voitu kiinnittää. Yksi on jo kiinnitetty. Yritä uudelleen."
+    "pinError": "Ilmoitusta ei voitu kiinnittää. Yksi on jo kiinnitetty. Yritä uudelleen.",
+    "inboxShare": "Jaa seuraajillesi",
+    "inboxShareDone": "Lähetetty seuraajillesi",
+    "inboxShareFailed": "Viesti on tallennettu, mutta jakaminen seuraajille epäonnistui. Yritä myöhemmin uudelleen."
   },
   "mail": {
     "tagline": "Itsenäisiä dokumentteja. Ei mainoksia. Koskaan.",
@@ -821,6 +824,7 @@
     "emptyTitle": "Saapuneet-kansiosi on tyhjä",
     "emptyHint": "Seuraa tekijöitä, joista pidät. Kun he jakavat elokuvan, se ilmestyy tänne.",
     "guestHint": "Kirjaudu sisään nähdäksesi uutta seuraamiltasi tekijöiltä.",
-    "emptyCta": "Katso tekijät"
+    "emptyCta": "Katso tekijät",
+    "typeOpslag": "Viesti luojalta"
   }
 }

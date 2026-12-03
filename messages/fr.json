@@ -727,7 +727,10 @@
     "submitError": "Le message n'a pas pu être publié. Réessayez.",
     "updateError": "Le message n'a pas pu être enregistré. Réessayez.",
     "deleteError": "Le message n'a pas pu être supprimé. Réessayez.",
-    "pinError": "Impossible de fixer le message. Un message est déjà épinglé. Réessayez."
+    "pinError": "Impossible de fixer le message. Un message est déjà épinglé. Réessayez.",
+    "inboxShare": "Partager avec vos abonnés",
+    "inboxShareDone": "Envoyé à vos abonnés",
+    "inboxShareFailed": "Le message est enregistré, mais le partage avec les abonnés a échoué. Veuillez réessayer plus tard."
   },
   "mail": {
     "tagline": "Documentaires indépendants. Pas de publicités. Jamais.",
@@ -821,6 +824,7 @@
     "emptyTitle": "Votre boîte de réception est vide",
     "emptyHint": "Suivez les créateurs que vous aimez. S'ils partagent un film, il apparaîtra ici.",
     "guestHint": "Connectez-vous pour voir les nouveautés des créateurs que vous suivez.",
-    "emptyCta": "Voir les créateurs"
+    "emptyCta": "Voir les créateurs",
+    "typeOpslag": "Message du créateur"
   }
 }

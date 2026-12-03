@@ -54,6 +54,11 @@ export default function BulletinBoard({
   const [body, setBody] = useState("");
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
+  // "Del til dine følgere" (tick boksen, 3/12): opslaget gemmes OG
+  // hver følger får en besked i seer-indbakken (del_opslag_til_
+  // foelgere). Pre-migration: opslaget gemmes alligevel; pæn note.
+  const [inboxDel, setInboxDel] = useState(false);
+  const [inboxNote, setInboxNote] = useState<null | "delt" | "fejl">(null);
   /** Rediger-mode for ét opslag: { id, body, pinned } */
   const [editing, setEditing] = useState<CreatorPost | null>(null);
   const [workingId, setWorkingId] = useState<string | null>(null);
@@ -141,6 +146,22 @@ export default function BulletinBoard({
           : sortPosts([...prev, post]),
       );
       setBody("");
+      const villeDel = inboxDel;
+      setInboxDel(false); // afmærket igen: deling er en pr. opslag-beslutning
+      if (villeDel) {
+        try {
+          const supabase = createClient();
+          const { error: delErr } = await supabase.rpc(
+            "del_opslag_til_foelgere",
+            { p_post_id: post.id },
+          );
+          if (delErr) throw new Error(delErr.message);
+          setInboxNote("delt");
+        } catch {
+          // pre-migration eller fejl: opslaget eksisterer alligevel
+          setInboxNote("fejl");
+        }
+      }
     } catch {
       setError(t("submitError"));
     } finally {
@@ -224,6 +245,18 @@ export default function BulletinBoard({
             maxLength={2000}
             className="w-full rounded-lg border border-smoke bg-onyx px-4 py-3 text-sm text-bone placeholder:text-ash/60 focus:border-champagne focus:outline-none"
           />
+          {/* tick boksen: "inbox share" (brugerens ønske 3/12) — i
+              samme stil som studiets Del-til-følgere-knap: skaberens
+              bevidste annoncer, ingen auto-udsendelse */}
+          <label className="flex cursor-pointer items-center gap-2.5 text-sm text-ash select-none">
+            <input
+              type="checkbox"
+              checked={inboxDel}
+              onChange={(e) => setInboxDel(e.target.checked)}
+              className="h-4 w-4 shrink-0 accent-[#d8b878]"
+            />
+            {t("inboxShare")}
+          </label>
           {error && <p className="text-sm text-red-400">{error}</p>}
           <button
             type="submit"
@@ -232,6 +265,12 @@ export default function BulletinBoard({
           >
             {submitting ? t("submitting") : t("submit")}
           </button>
+          {inboxNote === "delt" && (
+            <p className="text-xs text-champagne/90">{t("inboxShareDone")}</p>
+          )}
+          {inboxNote === "fejl" && (
+            <p className="text-xs text-ash/70">{t("inboxShareFailed")}</p>
+          )}
         </form>
       )}
 

@@ -727,7 +727,10 @@
     "submitError": "No se pudo publicar el mensaje. Inténtalo de nuevo.",
     "updateError": "No se pudo guardar el mensaje. Inténtalo de nuevo.",
     "deleteError": "No se pudo eliminar el mensaje. Inténtalo de nuevo.",
-    "pinError": "No se pudo fijar la entrada. Ya hay una fijada. Inténtalo de nuevo."
+    "pinError": "No se pudo fijar la entrada. Ya hay una fijada. Inténtalo de nuevo.",
+    "inboxShare": "Compartir con tus seguidores",
+    "inboxShareDone": "Enviado a tus seguidores",
+    "inboxShareFailed": "La publicación se ha guardado, pero falló al compartir con los seguidores. Inténtalo de nuevo más tarde."
   },
   "mail": {
     "tagline": "Documentales independientes. Sin anuncios. Nunca.",
@@ -821,6 +824,7 @@
     "emptyTitle": "Tu bandeja de entrada está vacía",
     "emptyHint": "Sigue a los creadores que te gustan. Si comparten una película, aparecerá aquí.",
     "guestHint": "Inicia sesión para ver novedades de los creadores que sigues.",
-    "emptyCta": "Ver creadores"
+    "emptyCta": "Ver creadores",
+    "typeOpslag": "Mensaje del creador"
   }
 }

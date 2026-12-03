@@ -802,7 +802,10 @@
     "submitError": "Opslaget kunne ikke sendes. Prøv igen.",
     "updateError": "Opslaget kunne ikke gemmes. Prøv igen.",
     "deleteError": "Opslaget kunne ikke slettes. Prøv igen.",
-    "pinError": "Kunne ikke fastgøre opslaget. Der er allerede ét fastgjort. Prøv igen."
+    "pinError": "Kunne ikke fastgøre opslaget. Der er allerede ét fastgjort. Prøv igen.",
+    "inboxShare": "Del til dine følgere",
+    "inboxShareDone": "Sendt til dine følgere",
+    "inboxShareFailed": "Opslaget er gemt, men delingen til følgere fejlede. Prøv igen senere."
   },
   "visitkort": {
     "eyebrow": "Skaber på Doccys",
@@ -821,6 +824,7 @@
     "emptyTitle": "Din indbakke er tom",
     "emptyHint": "Følg de skabere du kan lide. Deler de en film, lander den her.",
     "guestHint": "Log ind for at se nyt fra de skabere, du følger.",
-    "emptyCta": "Se skaberne"
+    "emptyCta": "Se skaberne",
+    "typeOpslag": "Besked fra skaberen"
   }
 }

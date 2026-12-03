@@ -727,7 +727,10 @@
     "submitError": "Oppslaget kunne ikke sendes. Prøv igjen.",
     "updateError": "Oppslaget kunne ikke lagres. Prøv igjen.",
     "deleteError": "Oppslaget kunne ikke slettes. Prøv igjen.",
-    "pinError": "Kunne ikke feste innlegget. Det er allerede ett festet. Prøv igjen."
+    "pinError": "Kunne ikke feste innlegget. Det er allerede ett festet. Prøv igjen.",
+    "inboxShare": "Del med dine følgere",
+    "inboxShareDone": "Sendt til dine følgere",
+    "inboxShareFailed": "Innlegget er lagret, men delingen med følgere mislyktes. Prøv igjen senere."
   },
   "mail": {
     "tagline": "Uavhengige dokumentarer. Ingen reklamer. Noensinne.",
@@ -821,6 +824,7 @@
     "emptyTitle": "Innboksen din er tom",
     "emptyHint": "Følg skaperne du liker. Deler de en film, havner den her.",
     "guestHint": "Logg inn for å se nytt fra skaperne du følger.",
-    "emptyCta": "Se skaperne"
+    "emptyCta": "Se skaperne",
+    "typeOpslag": "Melding fra skaperen"
   }
 }

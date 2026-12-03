@@ -727,7 +727,10 @@
     "submitError": "帖子无法发送。请重试。",
     "updateError": "帖子无法保存。请重试。",
     "deleteError": "帖子无法删除。请重试。",
-    "pinError": "无法固定帖子。已经有一个被固定。请再试一次。"
+    "pinError": "无法固定帖子。已经有一个被固定。请再试一次。",
+    "inboxShare": "分享给你的关注者",
+    "inboxShareDone": "已发送给你的关注者",
+    "inboxShareFailed": "帖子已保存，但分享给关注者失败。请稍后再试。"
   },
   "mail": {
     "tagline": "独立纪录片。永无广告。",
@@ -821,6 +824,7 @@
     "emptyTitle": "您的收件箱是空的",
     "emptyHint": "关注您喜欢的创作者。他们分享的电影会出现在这里。",
     "guestHint": "登录以查看您关注的创作者的新动态。",
-    "emptyCta": "查看创作者"
+    "emptyCta": "查看创作者",
+    "typeOpslag": "来自创作者的消息"
   }
 }
