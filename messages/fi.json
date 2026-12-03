@@ -825,6 +825,7 @@
     "emptyHint": "Seuraa tekijöitä, joista pidät. Kun he jakavat elokuvan, se ilmestyy tänne.",
     "guestHint": "Kirjaudu sisään nähdäksesi uutta seuraamiltasi tekijöiltä.",
     "emptyCta": "Katso tekijät",
-    "typeOpslag": "Viesti luojalta"
+    "typeOpslag": "Viesti luojalta",
+    "sletBesked": "Poista tämä viesti"
   }
 }

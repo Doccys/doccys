@@ -825,6 +825,7 @@
     "emptyHint": "Følg de skabere du kan lide. Deler de en film, lander den her.",
     "guestHint": "Log ind for at se nyt fra de skabere, du følger.",
     "emptyCta": "Se skaberne",
-    "typeOpslag": "Besked fra skaberen"
+    "typeOpslag": "Besked fra skaberen",
+    "sletBesked": "Slet denne besked"
   }
 }

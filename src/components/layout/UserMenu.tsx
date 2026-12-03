@@ -87,22 +87,32 @@ export default function UserMenu() {
   // Ulæste i indbakken — læses ved login, ved menuen åbnes OG ved
   // hver rute-ændring (brugerens fandt 3/12: badge'en stod "1" efter
   // et besked-klik; tælleren skal følge navigationen, fx tilbage fra
-  // /indbakke, uden at menuen skal åbnes først).
+  // /indbakke, uden at menuen skal åbnes først). Sletting af beskeder
+  // (IndbakkeListe) udsender "seer-nyt-aendret" — samme handler.
   useEffect(() => {
     if (!user) return;
-    const supabase = createClient();
-    void supabase
-      .from("seer_nyt")
-      .select("read_at", { count: "exact", head: true })
-      .eq("user_id", user.id)
-      .is("read_at", null)
-      .then(({ count, error }) => {
-        if (error) {
-          setUlaestNyt(0); // pre-migration/fejl = intet badge
-          return;
-        }
-        setUlaestNyt(count ?? 0);
-      });
+    const laesTaeller = () => {
+      const supabase = createClient();
+      void supabase
+        .from("seer_nyt")
+        .select("read_at", { count: "exact", head: true })
+        .eq("user_id", user.id)
+        .is("read_at", null)
+        .then(({ count, error }) => {
+          if (error) {
+            setUlaestNyt(0); // pre-migration/fejl = intet badge
+            return;
+          }
+          setUlaestNyt(count ?? 0);
+        });
+    };
+    laesTaeller();
+    try {
+      window.addEventListener("seer-nyt-aendret", laesTaeller);
+      return () => window.removeEventListener("seer-nyt-aendret", laesTaeller);
+    } catch {
+      // ingen window i miljøet — tælleren lever kun på navigation
+    }
   }, [user, open, pathname]);
 
   // Close the dropdown on clicks outside (same pattern as LanguageSwitcher).

@@ -825,6 +825,7 @@
     "emptyHint": "Følg skaperne du liker. Deler de en film, havner den her.",
     "guestHint": "Logg inn for å se nytt fra skaperne du følger.",
     "emptyCta": "Se skaperne",
-    "typeOpslag": "Melding fra skaperen"
+    "typeOpslag": "Melding fra skaperen",
+    "sletBesked": "Slett denne meldingen"
   }
 }

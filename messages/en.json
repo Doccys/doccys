@@ -825,6 +825,7 @@
     "emptyHint": "Follow the creators you like. When they share a film, it will appear here.",
     "guestHint": "Log in to see updates from the creators you follow.",
     "emptyCta": "View creators",
-    "typeOpslag": "Message from the creator"
+    "typeOpslag": "Message from the creator",
+    "sletBesked": "Delete this message"
   }
 }

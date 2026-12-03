@@ -825,6 +825,7 @@
     "emptyHint": "Följ de skapare du gillar. När de delar en film, hamnar den här.",
     "guestHint": "Logga in för att se nytt från de skapare du följer.",
     "emptyCta": "Se skaparna",
-    "typeOpslag": "Meddelande från skaparen"
+    "typeOpslag": "Meddelande från skaparen",
+    "sletBesked": "Radera detta meddelande"
   }
 }

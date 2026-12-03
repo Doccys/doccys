@@ -7,13 +7,17 @@ import { createClient } from "@/lib/supabase/client";
 import type { NytBesked } from "@/lib/data/indbakke";
 
 /**
- * Indbakke-listen (seer-indbakken). Klik på en besked: markerer den
- * læst (egen række via RLS — browser-klienten, SaveFilmButton-
- * mønsteret, ingen API-rute) og navigerer til filmen. Beskeder er
- * rent meddelelser: der er ingen svar-mulighed, ingen tråde.
+ * Indbakke-listen (seer-indbakken). Klik på en besked: rækken blinker
+ * champagne (brugerens ønske 3/12: synlig reaktion, 200 ms), markeres
+ * læst (egen række via RLS, browser-klienten — ingen API-rute) og
+ * navigerer til filmen/skaberprofilen.
  *
- * Pre-migration (tabellen mangler) har serveren allerede givet
- * beskeder = [ ] — siden viser den pæne tom-tilstand.
+ * Slet (X-knappen, brugerens ønske 3/12: "slette news når man har
+ * læst dem"): fjerner rækken fra seer-indbakken (delete-policy
+ * slet_egne_nyt, 20261204c). Optimistisk UI: rækken forsvinder med
+ * det samme; DB-fejlen sætter den tilbage og logges. En
+ * "seer-nyt-aendret"-event nulstiller badge-tælleren i menuen uden
+ * navigation.
  */
 export default function IndbakkeListe({
   beskeder,
@@ -26,12 +30,15 @@ export default function IndbakkeListe({
   const authT = useTranslations("auth");
   const locale = useLocale();
   const router = useRouter();
+  // serverens startliste er den første tilstand — sletninger og
+  // (optimistisk) læsning fjernes/tager over fra her
+  const [liste, setListe] = useState<NytBesked[]>(beskeder);
   // klik-feedback: rækken blinker champagne et kort øjeblik, SÅ
-  // navigeres der (brugerens ønske 3/12: klikket føltes reaktionstødt,
-  // da markeringen ellers kun ses ved næste indbakke-besøg)
+  // navigeres der (brugerens ønske 3/12: 200 ms — PWA'de 300)
   const [flashId, setFlashId] = useState<string | null>(null);
+  const [sletterId, setSletterId] = useState<string | null>(null);
 
-  if (beskeder.length === 0) {
+  if (liste.length === 0) {
     return (
       <div className="mt-10 rounded-xl border border-smoke bg-onyx px-6 py-8 text-center">
         <p className="font-display text-lg text-bone">{t("emptyTitle")}</p>
@@ -77,9 +84,31 @@ export default function IndbakkeListe({
     }
   }
 
+  async function sletBesked(id: string) {
+    setSletterId(id);
+    const foer = liste;
+    setListe((prev) => prev.filter((b) => b.id !== id));
+    try {
+      const supabase = createClient();
+      const { error } = await supabase
+        .from("seer_nyt")
+        .delete()
+        .eq("id", id);
+      if (error) throw new Error(error.message);
+      // badge-tælleren (UserMenu) kan ramme en slettet ulæst række —
+      // eventet får den til at ledes igen uden navigation
+      window.dispatchEvent(new Event("seer-nyt-aendret"));
+    } catch (err) {
+      console.warn("sletBesked:", err);
+      setListe(foer); // rollback: rækken vender tilbage
+    } finally {
+      setSletterId(null);
+    }
+  }
+
   function besoedHref(b: NytBesked): string {
     if (b.type === "film" && b.filmSlug) return `/watch/${b.filmSlug}`;
-    // opslingen bor på skaberprofilens tavle; handle mangler → listen
+    // beskeden bor på skaberprofilens tavle; handle mangler → listen
     return b.creatorHandle ? `/creator/${b.creatorHandle}` : "/creators";
   }
 
@@ -94,8 +123,8 @@ export default function IndbakkeListe({
 
   return (
     <ul className="mt-10 space-y-3">
-      {beskeder.map((b) => (
-        <li key={b.id}>
+      {liste.map((b) => (
+        <li key={b.id} className="flex items-stretch gap-2">
           <Link
             href={besoedHref(b)}
             onClick={(e) => {
@@ -103,9 +132,9 @@ export default function IndbakkeListe({
               if (flashId === b.id) return; // dobbeltklik = én reaktion
               setFlashId(b.id);
               markLaest(b.id);
-              window.setTimeout(() => router.push(besoedHref(b)), 300);
+              window.setTimeout(() => router.push(besoedHref(b)), 200);
             }}
-            className={`flex items-center gap-4 rounded-xl border bg-onyx px-5 py-4 transition-colors duration-150 hover:border-champagne/40 ${
+            className={`flex min-w-0 flex-1 items-center gap-4 rounded-xl border bg-onyx px-5 py-4 transition-colors duration-150 hover:border-champagne/40 ${
               flashId === b.id
                 ? "border-champagne bg-champagne/15"
                 : b.laest
@@ -137,6 +166,16 @@ export default function IndbakkeListe({
               </span>
             </span>
           </Link>
+          <button
+            type="button"
+            onClick={() => void sletBesked(b.id)}
+            disabled={sletterId === b.id}
+            aria-label={t("sletBesked")}
+            title={t("sletBesked")}
+            className="shrink-0 rounded-full border border-smoke px-3 text-xs text-ash transition-colors hover:border-red-400/60 hover:text-red-400 disabled:opacity-40"
+          >
+            X
+          </button>
         </li>
       ))}
     </ul>

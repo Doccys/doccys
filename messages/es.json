@@ -825,6 +825,7 @@
     "emptyHint": "Sigue a los creadores que te gustan. Si comparten una película, aparecerá aquí.",
     "guestHint": "Inicia sesión para ver novedades de los creadores que sigues.",
     "emptyCta": "Ver creadores",
-    "typeOpslag": "Mensaje del creador"
+    "typeOpslag": "Mensaje del creador",
+    "sletBesked": "Eliminar este mensaje"
   }
 }

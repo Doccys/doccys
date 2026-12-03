@@ -825,6 +825,7 @@
     "emptyHint": "Folgen Sie den Schöpfern, die Sie mögen. Wenn sie einen Film teilen, landet er hier.",
     "guestHint": "Melden Sie sich an, um Neuigkeiten von den Schöpfern zu sehen, denen Sie folgen.",
     "emptyCta": "Schöpfer ansehen",
-    "typeOpslag": "Nachricht vom Ersteller"
+    "typeOpslag": "Nachricht vom Ersteller",
+    "sletBesked": "Diese Nachricht löschen"
   }
 }

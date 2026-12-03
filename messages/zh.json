@@ -825,6 +825,7 @@
     "emptyHint": "关注您喜欢的创作者。他们分享的电影会出现在这里。",
     "guestHint": "登录以查看您关注的创作者的新动态。",
     "emptyCta": "查看创作者",
-    "typeOpslag": "来自创作者的消息"
+    "typeOpslag": "来自创作者的消息",
+    "sletBesked": "删除此消息"
   }
 }
