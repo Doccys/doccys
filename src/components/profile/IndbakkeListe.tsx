@@ -1,6 +1,7 @@
 "use client";
 
-import { Link } from "@/i18n/navigation";
+import { useState } from "react";
+import { Link, useRouter } from "@/i18n/navigation";
 import { useLocale, useTranslations } from "next-intl";
 import { createClient } from "@/lib/supabase/client";
 import type { NytBesked } from "@/lib/data/indbakke";
@@ -24,6 +25,11 @@ export default function IndbakkeListe({
   const t = useTranslations("indbakke");
   const authT = useTranslations("auth");
   const locale = useLocale();
+  const router = useRouter();
+  // klik-feedback: rækken blinker champagne et kort øjeblik, SÅ
+  // navigeres der (brugerens ønske 3/12: klikket føltes reaktionstødt,
+  // da markeringen ellers kun ses ved næste indbakke-besøg)
+  const [flashId, setFlashId] = useState<string | null>(null);
 
   if (beskeder.length === 0) {
     return (
@@ -92,9 +98,19 @@ export default function IndbakkeListe({
         <li key={b.id}>
           <Link
             href={besoedHref(b)}
-            onClick={() => markLaest(b.id)}
-            className={`flex items-center gap-4 rounded-xl border bg-onyx px-5 py-4 transition-colors hover:border-champagne/40 ${
-              b.laest ? "border-smoke" : "border-champagne/30"
+            onClick={(e) => {
+              e.preventDefault();
+              if (flashId === b.id) return; // dobbeltklik = én reaktion
+              setFlashId(b.id);
+              markLaest(b.id);
+              window.setTimeout(() => router.push(besoedHref(b)), 300);
+            }}
+            className={`flex items-center gap-4 rounded-xl border bg-onyx px-5 py-4 transition-colors duration-150 hover:border-champagne/40 ${
+              flashId === b.id
+                ? "border-champagne bg-champagne/15"
+                : b.laest
+                  ? "border-smoke"
+                  : "border-champagne/30"
             }`}
           >
             <span
