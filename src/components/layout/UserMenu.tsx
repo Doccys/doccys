@@ -84,10 +84,12 @@ export default function UserMenu() {
       .then(({ data }) => setRefCode(data?.code ?? null));
   }, [user]);
 
-  // Ulæste i indbakken — læses ved login og hver gang menuen åbnes
-  // (så markerede beskeder rygger tælleren uden side-reload).
+  // Ulæste i indbakken — læses ved login, ved menuen åbnes OG ved
+  // hver rute-ændring (brugerens fandt 3/12: badge'en stod "1" efter
+  // et besked-klik; tælleren skal følge navigationen, fx tilbage fra
+  // /indbakke, uden at menuen skal åbnes først).
   useEffect(() => {
-    if (!user || !open) return;
+    if (!user) return;
     const supabase = createClient();
     void supabase
       .from("seer_nyt")
@@ -101,7 +103,7 @@ export default function UserMenu() {
         }
         setUlaestNyt(count ?? 0);
       });
-  }, [user, open]);
+  }, [user, open, pathname]);
 
   // Close the dropdown on clicks outside (same pattern as LanguageSwitcher).
   useEffect(() => {

@@ -55,12 +55,18 @@ export default function IndbakkeListe({
     try {
       const supabase = createClient();
       // ild og glem: navigationen kan udløse før svaret lander; DB-en
-      // har allerede modtaget opdateringen (egen række via RLS)
-      void supabase
+      // har allerede modtaget opdateringen (egen række via RLS).
+      // Fejlen logges, så et svigtende klik kan ses i konsollen
+      // (badge'en ville ellers stå stædig uden en synlig årsag).
+      supabase
         .from("seer_nyt")
         .update({ read_at: new Date().toISOString() })
-        .eq("id", id);
-    } catch {
+        .eq("id", id)
+        .then(({ error }) => {
+          if (error) console.warn("markLaest:", error.message);
+        });
+    } catch (err) {
+      console.warn("markLaest:", err);
       // intet browser-klient-miljø — navigationen virker stadig
     }
   }
