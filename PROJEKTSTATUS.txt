@@ -47,7 +47,11 @@ set film), men en reel PULL til følgeskabet. Brugerens valg: indbakke
 PÅ SIDET (aldri e-mail, folk føler spam) · KUN fil-publicering ·
 skaberen deler SELV via "Del til følgere"-knappen (cron-tjek
 dissolveret: skaberens annoncerings-knap i stedet for auto-notice).
-- MIGRATION 20261203_seer_indbakke.sql (KØRES AF BRUGEREN): seer_nyt
+- MIGRATION 20261203_seer_indbakke.sql (KØRT AF BRUGEREN 3/12,
+  "success: no rows returned" = normalt DDL-svar, og VERIFICERET
+  UDEFRÅ samme dag: anon GET seer_nyt → 200 []; anon anon-RPC
+  del_til_foelgere → 42501 permission denied. Produktion /da/indbakke
+  → 200 m. tom-tilstand efter deploy 1822885): seer_nyt
   (user_id FK cascade · creator_id text FK creators cascade · film_
   slug FK documentaries(slug) cascade · created_at · read_at null =
   ulæst) · unique (user_id, film_slug) = samme film max ÉN gang pr.
@@ -75,14 +79,12 @@ dissolveret: skaberens annoncerings-knap i stedet for auto-notice).
   x7 (shareFollowersCount = ICU plural én/other) → 648 nøgler ×13
   fuld paritet, oversat via gpt-4o, 0 tankestreger (verificeret),
   tsc grøn, i18n-verify kun de 3 KENDTE seed-flip-fejl.
-- PENDING FOR BRUGEREN: 1) koer migrationen i SQL Editor (verifik-
-  ations-SQL står i filens hoved: kolonner, proacl, trigger, anon-
-  ruegrest 200[], RPC 42501, positiv del-test, duplikat-test).
-  2) E2E: folg en skaber → del film → indbakke-badge + rækker +
-  klik-læst + badge falder · kladde-test: knappen findes ikke ·
-  duplikat: delt 0, ingen nye rækker. NB: pus til produktion er
-  GRACEFUL: knappen og menupunktet kan ligge live inden migrationen.
-Git: feature + reklame + docs pusht 3/12 (master).
+- PENDING FOR BRUGEREN: E2E kræver en PUBLISERET film + en følger
+  (kataloget er tomt pt., ventes på reelt indhold): folg en skaber →
+  del film → indbakke-badge + rækker + klik-læst + badge falder ·
+  kladde-test: knappen findes ikke · duplikat: delt 0, ingen nye
+  rækker. NB: produktionen er GRACEFUL (menupunkt + knap live,
+  beskederne først når RPC'en kaldes).
 Git: master, ALT pushet, arbejdsmappen REN — laptoppen kan lukkes.
 
 INDEKSERING BEKRÆFTET 23/11 (brugerens egne site:-søgning):
