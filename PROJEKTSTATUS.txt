@@ -37,6 +37,52 @@ FASE-PRINCIPPET (gemt i memory): produktudviklingen er NU signal-
 drevet (build as we go: seer-/skaber-ØNSKER styrer); NUL always-on
 AI (marginal ~5 kr/film i skaber-pipelinen, ren CPU heuristikker);
 pris-konkurrencedygtighed før smart AI-styring.
+
+SEER-INDBAKKEN "NYT FRA DEM DU FØLGER" (3/12) — BYGGET, MIGRATION
+KØRES AF BRUGEREN, E2E AFVENTER
+Udgangspunkt: YouTube-observat "microblog" (svar på opslag) førte til
+brugerens stilling: INGEN svar-tråde/engagement-støjen (opslagstavle
+= skaberens stemme, indbakke = følgerens varsel, kommentar = efter
+set film), men en reel PULL til følgeskabet. Brugerens valg: indbakke
+PÅ SIDET (aldri e-mail, folk føler spam) · KUN fil-publicering ·
+skaberen deler SELV via "Del til følgere"-knappen (cron-tjek
+dissolveret: skaberens annoncerings-knap i stedet for auto-notice).
+- MIGRATION 20261203_seer_indbakke.sql (KØRES AF BRUGEREN): seer_nyt
+  (user_id FK cascade · creator_id text FK creators cascade · film_
+  slug FK documentaries(slug) cascade · created_at · read_at null =
+  ulæst) · unique (user_id, film_slug) = samme film max ÉN gang pr.
+  følger, genklik no-op · RLS: select/update egne, INGEN insert/
+  delete-policies (insert KUN via RPC; sletning = cascade/dashboard)
+  · update-vagt trg_seer_nyt_kun_laest (kun read_at, pin-mønsteret)
+  · RPC del_til_foelgere(p_slug) security definer: ejer en skaber →
+  filmen owner_user_id + published (kladder kan aldrig lække) →
+  fanout til creator_followers, return {foelgere, delt} · grant kun
+  authenticated (anon 42501; EXECUTE-hullet) · replica identity full
+  + realtime publication (klienten bruger den ikke endnu).
+- STUDIET: StudioShareFollowersButton på publicerede film (kladder
+  viser ikke knappen): RPC-kald via browser-klienten; {delt: 0,
+  foelgere: > 0} = allerede delt · foelgere = 0 = "ingen følgere
+  endnu" · pre-migration: pæn fejl-tekst (graceful).
+- HEADER: "Indbakke" som INDIVIDUELT menupunkt (brugerens ønske, mel-
+  lem Min profil og resten) med ulæst-badge (head-count læst ved
+  menu-åbning; pre-migration = intet badge).
+- SIDEN /indbakke: server-rendert liste (getSeerNyt: to-runder join
+  til creators + documentaries, getFollowedCreators-mønsteret) ·
+  klik markerer læst (egen række via RLS, ild-og-glem) + navigerer
+  til filmen · gæst: login-CTA · tom (indlogget): "Følg de skabere
+  du kan lide ... lander den her" + Se skaberne.
+- i18n: nav.inbox · indbakke (7 nøgler) · creatorStudio shareFollowers
+  x7 (shareFollowersCount = ICU plural én/other) → 648 nøgler ×13
+  fuld paritet, oversat via gpt-4o, 0 tankestreger (verificeret),
+  tsc grøn, i18n-verify kun de 3 KENDTE seed-flip-fejl.
+- PENDING FOR BRUGEREN: 1) koer migrationen i SQL Editor (verifik-
+  ations-SQL står i filens hoved: kolonner, proacl, trigger, anon-
+  ruegrest 200[], RPC 42501, positiv del-test, duplikat-test).
+  2) E2E: folg en skaber → del film → indbakke-badge + rækker +
+  klik-læst + badge falder · kladde-test: knappen findes ikke ·
+  duplikat: delt 0, ingen nye rækker. NB: pus til produktion er
+  GRACEFUL: knappen og menupunktet kan ligge live inden migrationen.
+Git: feature + reklame + docs pusht 3/12 (master).
 Git: master, ALT pushet, arbejdsmappen REN — laptoppen kan lukkes.
 
 INDEKSERING BEKRÆFTET 23/11 (brugerens egne site:-søgning):
