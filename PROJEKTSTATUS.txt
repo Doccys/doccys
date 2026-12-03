@@ -107,6 +107,12 @@ dissolveret: skaberens annoncerings-knap i stedet for auto-notice).
   foelgere) fik SAMME fix — den var også brudt efter migration 2,
   men er ikke E2E-testet endnu (ingen publiceret film); første
   "Del til dine følgere"-klik på en film er dens E2E.
+PARKERT BAGLOG (brugerens beslutning 3/12): "ryd laeste"-knapp på
+/indbakke (slet alle read-at-rækker i ET tryk) bygges kun når reelt
+behov dukker op: mange creators + seere der følger mange (nu er X pr.
+besked nok; slet = "ryd", ikke "afvis altid, ny del fra samme skaber
+kan opstå igen").
+
 - PENDING FOR BRUGEREN: film-delings-E2E (kræver en PUBLISERET film +
   en følger; kataloget er tomt pt.): del film → indbakke-badge +
   række + klik-læst + badge falder · duplikat: delt 0, ingen nye
