@@ -1,42 +1,58 @@
 DOCCYS — PROJEKTSTATUS TIL CLAUDE CODE
-Sidst opdateret: 2026-11-23
+Sidst opdateret: 2026-12-05
 ==========================================================
 
-HAR VI SLAP 30/11 — KORT RESUME (denne blok opdateres ved afslutning)
-LAUNCHING-CHECKLISTEN 100 % (Stripe LIVE, SMTP, indeksering på ALLE
-13 sprog bekræftet 23/11, robots, DMARC p=none live). Sider: 142
-indekseret / 47 i Googles bølge-fase — NORMAL, brand-synlighed
-ventes midt-dec; handling kun hvis tallet stagneret efter ~18/12.
-SENESTE KAPITLER (alle bevist + pushet, seneste commit 340b6b2):
-- ADGANGSKODE: min 8 + fire kategorier (æøå= bogstaver) + HIBP-tekst
-- TURNSTILE LIVE (nøgler i Vercel-env; Supabase-dashboard-toggle er
-  STADIG af — ville ellers spænde signInWithPassword-logins)
-- AI-DEKLARATION: checkbox, bevis i begge stater, +AI-chip (katalog
-  + filmografi), champagne-farvregel, redaktions-flip ved brok
-- X-PAKKEN TIL MEXICO (reklame/outreach/): 150 X-poster
-  (x-opslag-150.txt — 10 kategorier, EN+ES, alle <280 tegn) · 3
-  mail-skabeloner · UTSENDELSES-REGLER (20-30 mails/dag, ingen
-  vedhæftelser, personaliseret 1. linje) · filmer + economics-side
-  HOSTED på doccys.com/reklame/ · link-cards (og/creator-economics)
-  bekræftet i X-udkast — brug ?v=1-varianter hvis cache sløver
-MEXICO-PLANEN (brugerens rækkefølge):
-1) LANDET + WIFI: Supabase opvågen-check (forsiden 200 + indhold);
-   DMARC-opgradering i Namecheap: p=none → p=quarantine (30 sek)
-2) 100+ MAILS fra contact@ (skabelonerne; media schools + private
-   creators) + 3-5 X-poster/dag fra pakken + 2 som REPLY-mode
-
-3) PWA/laptop NB: .env.local + .claude-mappen er brugerens MANUELLE
-   USB-fløtning (ALDRIG sky/git — se FLYTNING-sektionen) — gøres
-   FØR maskine-skift som sædvanligt. Nøglerne står også i telefon-
-   tilgængelige Vercel/Supabase/Stripe-dashboards.
-4) PENDING (brugerens "go" mangler): "send verifikationsmail igen"
-   knap (POST /api/auth/resend + showConfirmNotice-UI, i18n ×13) —
-   tilbudt 26/11 efter "user not found" ved sletning af ubekræftet
-   (SQL-vandret er fæktriket: select + delete from auth.users by ID).
+HAR VI SLAP 5/12 KORT RESUME (denne blok opdateres ved afslutning)
+SEER-INDBAKKEN ("Nyt fra dem du folger") FAERDIG + E2E-GROEN, dagens
+hovedkapitel, bruger-drevet (YouTube-microblog-observationen foerte til
+stillingen: INGEN svar-traade; opslagstavle = skaberens stemme, indbakke =
+foelgerens varsling, kommentar = efter set film; indbakke PÅ SIDET,
+ALDRIG e-mail; skaberen deler SELV, ingen auto-udsendelse):
+- FILM: Del-til-dine-folgere-knappens i studiet (kun publicerede) og
+  OPSLAG: tick boksen Del-til-folgere paa tavlen, afmarket igen pr.
+  opslag. To RPC (del_til_foelgere, del_opslag_til_foelgere),
+  unik-inneks pr. folger+film/post (genklik = stille no-op).
+- 4 MIGRATIONER KOERT AF BRUGEREN + VERIFICERET UDEFRÅ: 20261203_seer_
+  indbakke, 20261204_seer_nyt_opslag, 20261204b_seer_nyt_conflict
+  (FIX: on_conflict kan IKKE udlede partial-indneks uden pradikat, 42P10
+  laering i memory), 20261204c_seer_nyt_slet (delete-policy, X-knappen).
+  Anon-prober groenne (200 [] og 42501 begge RPC).
+- UI: Indbakke som individuel menupunkt m. ulaest-badge (opdaterer ved
+  login, menu-aabning, rute-aendring OG slett-event), /indbakke:
+  champagne-dot for ulaest, 200 ms klik-blink (brugerens onske: 300
+  foltes langsom i PWA) + laest-markering ved klik, X-knap pr. besked
+  (optimistisk sletning + rollback; slet = ryd, samme skaber kan dele
+  igen). Ryd-laeste-knappen PARKERET (udloser: mange creators + seere
+  der folger mange). Undertekst/hint omfatter film OG beskeder
+  (brugerens find: films-shared-var-foraldet efter tick boksen).
+- E2E: opslag-ruten groen (brugerens virker); film-ruten venter pa den
+  foerste publiceret film (samme fix daekker den). 653 noegler x13, 0
+  tankestreger, tsc groen, i18n-verify kun de 3 kendte seed-flip-fejl.
+MEXICO-PRINT (5/12): plakaten OMSKREVEN til 1 side A4 med billboard
+SE BUSCAN CREADORES / CREADORES / de documentales (Se busca = native
+wanted-plakat-idiomet, brugerens WANTED-instinkt, nativt og rigtigt);
+flyer A6 + 4-up A4 m. klip-linjer. Filer i reklame/: poster-uach-ny.pdf,
+flyer-A6-es.pdf, flyer-A4-es.pdf (+ HTML-kilder); alle PDF verificeret
+1 side i headless Chrome. Brugerens hjemmeprint pa tyndt papir KASSERT
+(foler budget): til imprenta i Chihuahua: cartulina couche 150-300 g
+(flyer 200-250, plakat 170-250, mate bedst), skaring af klip-linjerne
+gratis, baggrundsfarver 100 pct.
+Sider 142/47 (boelge-fase, NORMAL; handling foerst efter ca. 18/12).
+SENESTE KAPITLER FOER 5/12 (adgangskode min 8 + fire kategorier,
+Turnstile live, AI-deklaration + chip, X-pakken til Mexico i reklame/
+outreach/, link-cards): detaljer i sektionerne nederst, daekket af
+commit 340b6b2 og nederst.
+MEXICO-PLANEN (brugerens raekkefolge): opvaagen-tjek groen (prod-200
+bekraeftet), DMARC p=none -> quarantine i Namecheap STAR PÅ (30 sek),
+100+ mails fra contact (skabelonerne, media skoler + private creators)
++ 3-5 X-poster/dag + 2 som REPLY-mode; NU med print.
+PENDING (brugerens go mangler): send verifikationsmail igen-knapp
+(POST /api/auth/resend + showConfirmNotice-UI, i18n x13).
 FASE-PRINCIPPET (gemt i memory): produktudviklingen er NU signal-
-drevet (build as we go: seer-/skaber-ØNSKER styrer); NUL always-on
-AI (marginal ~5 kr/film i skaber-pipelinen, ren CPU heuristikker);
-pris-konkurrencedygtighed før smart AI-styring.
+drevet (build as we go: seer-/skaber-ONSKER styrer); NUL always-on
+AI (marginal ca. 5 kr/film i skaber-pipelinen, ren CPU heuristikker);
+pris-konkurrencedygtighed foer smart AI-styring.
+Git: master, ALT pushet (seneste 1477518), arbejdsmappe REN.
 
 SEER-INDBAKKEN "NYT FRA DEM DU FØLGER" (3/12) — BYGGET, MIGRATIONER
 KØRT (1. + 2.), UDEFRÅ VERIFICERET, E2E AFVENTER (reelt indhold)
