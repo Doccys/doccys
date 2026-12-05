@@ -48,6 +48,17 @@ bekraeftet), DMARC p=none -> quarantine i Namecheap STAR PÅ (30 sek),
 + 3-5 X-poster/dag + 2 som REPLY-mode; NU med print.
 PENDING (brugerens go mangler): send verifikationsmail igen-knapp
 (POST /api/auth/resend + showConfirmNotice-UI, i18n x13).
+MEXICO-MOMS-HUL (opdaget 5/12 pa MX-billing-bruger): checkout viser
+DK 25 pct. moms ($1.40 paa $6.99) til kunder i lande UDEN Stripe Tax-
+registrering, fordi Stripe bruger home-satsen (verificeret udefra:
+kun DK-registrering + head office DK = inferred). Korrekt for MX (og
+alle ikke-registrerede lande): $0.00 moms (eksport af digitale
+tjenester fra DK CVR). FIX NÅR DASHBOARD-ADGANG (2FA-SMS virker ikke
+pa MX-netværk, brugerens fund 5/12): Stripe Dashboard -> Tax ->
+Settings -> indstillingen "collect tax in home country for customers
+outside it" (navn ca.) FRA. MX-IVA-registrering (16 pct.) PARKERET
+(fase-princippet: RFC/CFDI = skala-arbejde). NB: hvis et MX-testkøb
+gennemfoertes: gem kvittering, DK-momsen er "betalt over" til Skat.
 FASE-PRINCIPPET (gemt i memory): produktudviklingen er NU signal-
 drevet (build as we go: seer-/skaber-ONSKER styrer); NUL always-on
 AI (marginal ca. 5 kr/film i skaber-pipelinen, ren CPU heuristikker);
